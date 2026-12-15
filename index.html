@@ -96,13 +96,19 @@
     }
     @keyframes hero-caption { from { opacity: 0; transform: translateY(11px); } to { opacity: 1; transform: none; } }
 
-    .courses { background: #eae3d5; padding-block: clamp(45px, 7.6vw, 106px); }
-    .course-header { display: flex; align-items: end; justify-content: space-between; gap: 12px 20px; margin-block-end: 20px; }
+    .courses { background: #eae3d5; }
+    .course-intro { padding-block: clamp(30px, 5vw, 69px) clamp(22px, 3.2vw, 42px); }
+    .course-header { display: flex; align-items: end; justify-content: space-between; gap: 12px 20px; }
     .course-header h2, .method-title { font-size: clamp(2.43rem, 5.65vw, 5.2rem); font-weight: 900; line-height: 1.08; }
     .course-header p { color: var(--muted); font-size: .86rem; font-weight: 700; }
-    .course-list { display: grid; gap: clamp(20px, 3.4vw, 46px); }
+    .course-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 16px; }
+    .course-jump a {
+      display: grid; min-width: 46px; min-height: 44px; padding: 3px 11px; place-items: center;
+      border: 1px solid #aa9d89; border-radius: 30px; color: var(--ink); font-size: .82rem; font-weight: 900;
+    }
+    .course-jump a:hover { background: var(--ink); color: var(--paper); }
     .offer-bar {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 9px 14px; margin-block-end: 13px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 9px 14px; margin-block-start: 14px;
       padding: 7px 0; font-size: clamp(.79rem, 1.65vw, .96rem); font-weight: 700;
     }
     .offer-label {
@@ -125,89 +131,127 @@
       100% { opacity: 1; transform: none; }
     }
     .course-row {
-      overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr);
-      min-height: 256px; border: 1px solid #bdb1a0; border-radius: 14px; background: var(--light);
-      box-shadow: 0 7px 0 -3px #d6ccba;
+      --chapter-bg: #f7f2e7; --chapter-panel: #ede3d2; --chapter-text: #111214;
+      --chapter-muted: #64584a; --chapter-line: #bda98f; --chapter-accent: #ad1e27;
+      position: relative; isolation: isolate; overflow: clip; min-height: max(580px, 100svh);
+      background: var(--chapter-bg); color: var(--chapter-text);
     }
-    .course-list[data-motion] .course-row {
-      scale: .978; transition: scale .44s var(--ease), border-color .32s ease;
+    .course-row:focus { outline: none; }
+    #course-a2, #course-b2 {
+      --chapter-bg: #151518; --chapter-panel: #262326; --chapter-text: #fbf8f0;
+      --chapter-muted: #d5c8b7; --chapter-line: #645447; --chapter-accent: #ff9185;
     }
-    .course-list[data-motion] .course-row.is-in-view, .course-list[data-motion] .course-row:focus-within { scale: 1; border-color: #a8987b; }
-    .course-row[data-entering] { animation: course-arrive 650ms var(--ease) both; }
-    @keyframes course-arrive {
-      0% { transform: translateY(14px) scale(.958); }
-      59% { transform: translateY(0) scale(1.014); }
+    #course-b1 { --chapter-bg: #e8d8ba; --chapter-panel: #f2e7d0; --chapter-line: #b29c7b; }
+    #course-b2 { --chapter-bg: #43181d; --chapter-panel: #572329; --chapter-line: #98666a; }
+    #course-speaking { --chapter-bg: #f2e9db; --chapter-panel: #e7d8c2; }
+    .chapter-inner {
+      display: grid; min-height: inherit; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); align-content: center;
+      align-items: center; gap: clamp(26px, 6vw, 94px); padding-block: clamp(36px, 7.5vh, 105px) clamp(85px, 12vh, 144px);
+    }
+    .chapter-next {
+      position: absolute; z-index: 1; inset-block-end: clamp(16px, 5.2vh, 46px); inset-inline-end: max(clamp(16px, 5vw, 72px), calc((100% - 1120px) / 2));
+      min-height: 44px; display: inline-flex; gap: 14px; align-items: center; padding-inline: 8px;
+      font-size: .88rem; font-weight: 900; color: var(--chapter-text);
+    }
+    .chapter-next .arrow {
+      display: grid; place-items: center; width: 31px; aspect-ratio: 1; border: 1px solid var(--chapter-line); border-radius: 50%;
+      transition: translate .2s var(--ease);
+    }
+    .chapter-next:hover .arrow { translate: 0 4px; }
+    .chapter-identity { min-width: 0; }
+    .chapter-identity h3 { font-size: clamp(5rem, 14vw, 10.1rem); line-height: .96; letter-spacing: -.085em; }
+    .chapter-identity h3 bdi { display: inline-block; padding-inline-end: .06em; }
+    #course-speaking .chapter-identity h3 { font-size: clamp(2.7rem, 7.2vw, 5.25rem); letter-spacing: 0; line-height: 1.11; }
+    .chapter-summary { margin-block-start: 15px; font-size: clamp(1.16rem, 2.75vw, 1.82rem); font-weight: 900; line-height: 1.24; }
+    .duration-block { width: min(100%, 245px); margin-block-start: clamp(24px, 4vw, 42px); }
+    .duration-block > span { display: block; color: var(--chapter-muted); font-size: .8rem; font-weight: 700; }
+    .duration-length { display: flex; align-items: baseline; gap: 7px; font-size: .98rem; line-height: 1.14; }
+    .duration-length bdi { font-size: clamp(1.78rem, 3.5vw, 2.82rem); letter-spacing: -.075em; }
+    .ticket-main {
+      display: grid; min-width: 0; align-content: center; justify-items: start; gap: 5px; padding: clamp(20px, 4vw, 51px);
+      border-block-start: 3px solid var(--chapter-accent); border-radius: 5px 5px 13px 13px;
+      background: var(--chapter-panel); box-shadow: 0 14px 28px #110c0814;
+    }
+    .price-label { position: relative; color: var(--chapter-muted); font-size: .92rem; font-weight: 700; }
+    .has-offer .price-label { color: var(--chapter-accent); }
+    .price-pair { position: relative; }
+    .current-price, .price-drop { display: flex; align-items: baseline; gap: 7px; font-weight: 900; line-height: 1.04; }
+    .current-price bdi, .price-drop bdi { font-size: clamp(2.7rem, 7.3vw, 5.5rem); letter-spacing: -.074em; font-variant-numeric: tabular-nums; }
+    .current-price small, .price-drop small { font-size: clamp(.86rem, 1.8vw, 1.16rem); }
+    .has-offer .current-price { color: var(--chapter-accent); }
+    .later-price { margin-block-start: 9px; color: var(--chapter-muted); font-size: .91rem; }
+    .later-price bdi { position: relative; color: var(--chapter-text); }
+    .later-price bdi::after { content: ''; position: absolute; inset: 52% -2px auto; height: 2px; background: var(--chapter-accent); }
+    .price-savings {
+      margin-block-start: 7px; padding: 4px 10px; color: #523913; background: #eeddb5;
+      border-radius: 5px; font-size: .86rem; font-weight: 900;
+    }
+    .price-drop { position: absolute; inset: 0 0 auto; color: var(--chapter-text); pointer-events: none; display: none; }
+    .price-figures { position: relative; display: inline-flex; align-items: baseline; }
+    .price-strike {
+      position: absolute; inset: 54% -5px auto; height: clamp(3px, .7vw, 6px); border-radius: 8px;
+      background: var(--chapter-accent); transform-origin: right; opacity: 0;
+    }
+    .base-price-text { position: absolute; inset-block-start: 0; inset-inline-start: 0; display: none; white-space: nowrap; color: var(--chapter-muted); }
+    .course-row[data-arriving] .chapter-inner { animation: var(--arrival) 800ms var(--ease) both; }
+    [data-effect="zoom-in"] { --arrival: chapter-zoom-in; }
+    [data-effect="zoom-out"] { --arrival: chapter-zoom-out; }
+    [data-effect="drop"] { --arrival: chapter-drop; }
+    [data-effect="wipe"] { --arrival: chapter-wipe; }
+    [data-effect="iris"] { --arrival: chapter-iris; }
+    [data-effect="wipe"][data-arriving]::after, [data-effect="iris"][data-arriving]::after {
+      content: ''; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: #bf252b;
+      animation: chapter-red-sweep 760ms var(--ease) both;
+    }
+    [data-effect="iris"][data-arriving]::after { animation-name: chapter-red-iris; }
+    @keyframes chapter-zoom-in { 0% { opacity: .14; transform: translateY(34px) scale(.68); } 66% { opacity: 1; transform: scale(1.02); } 100% { transform: none; } }
+    @keyframes chapter-zoom-out { 0% { opacity: .2; transform: scale(1.31); } 69% { opacity: 1; transform: scale(.984); } 100% { transform: none; } }
+    @keyframes chapter-drop {
+      0% { opacity: 0; transform: translateY(-155px) scale(.95,1.04); animation-timing-function: cubic-bezier(.49,.08,.8,.42); }
+      48% { opacity: 1; transform: translateY(16px) scale(1.03,.96); }
+      68% { transform: translateY(-11px); }
+      86% { transform: translateY(3px); }
       100% { transform: none; }
     }
-    .ticket-main, .ticket-side { padding: clamp(17px, 3.75vw, 42px); }
-    .ticket-main { display: grid; align-content: center; justify-items: start; }
-    .ticket-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; }
-    .ticket-heading h3 {
-      display: grid; place-items: center; min-width: 46px; min-height: 43px; padding: 5px 11px;
-      border: 1px solid #5b4b3b; border-radius: 25px; background: var(--ink); color: var(--paper);
-      font-size: clamp(1.05rem, 2.55vw, 1.51rem); font-weight: 900; line-height: 1.2;
+    @keyframes chapter-wipe { 0% { transform: translateX(35px); clip-path: inset(0 0 0 100%); } 100% { transform: none; clip-path: inset(0); } }
+    @keyframes chapter-iris { from { opacity: .17; transform: scale(.86); } to { opacity: 1; transform: none; } }
+    @keyframes chapter-red-sweep {
+      0% { clip-path: polygon(100% 0,100% 0,100% 100%,100% 100%); }
+      49% { clip-path: polygon(57% 0,100% 0,100% 100%,43% 100%); }
+      100% { clip-path: polygon(0 0,0 0,0 100%,0 100%); }
     }
-    .ticket-heading p { color: var(--muted); font-size: .86rem; }
-    .price-label { position: relative; margin-block-start: 12px; color: var(--muted); font-size: .79rem; font-weight: 700; }
-    .has-offer .price-label { color: var(--action); }
-    .price-pair { position: relative; }
-    .current-price, .price-drop { display: flex; align-items: baseline; gap: 7px; margin-block-start: 1px; font-weight: 900; line-height: 1.04; }
-    .current-price bdi, .price-drop bdi { font-size: clamp(2.6rem, 6.1vw, 4.65rem); letter-spacing: -.077em; }
-    .current-price small, .price-drop small { font-size: clamp(.82rem, 1.8vw, 1.15rem); }
-    .has-offer .current-price { color: var(--action); }
-    .later-price { margin-block-start: 8px; color: var(--muted); font-size: .83rem; }
-    .later-price bdi { position: relative; color: var(--ink); }
-    .later-price bdi::after { content: ''; position: absolute; inset: 52% -2px auto; height: 2px; background: var(--action); transform-origin: right; }
-    .price-savings {
-      margin-block-start: 9px; padding: 3px 9px; color: #543c15; background: #eddfbd;
-      border-radius: 4px; font-size: .8rem; font-weight: 900;
+    @keyframes chapter-red-iris {
+      0% { clip-path: circle(0 at 50% 48%); opacity: 1; }
+      32% { clip-path: circle(14px at 50% 48%); opacity: 1; }
+      82%,100% { clip-path: circle(76% at 50% 48%); opacity: 0; }
     }
-    .price-drop { position: absolute; inset: 0 0 auto; color: var(--ink); pointer-events: none; display: none; }
-    .base-price-text { position: absolute; inset-block-start: 0; inset-inline-start: 0; display: none; white-space: nowrap; color: var(--muted); }
-    .course-row[data-entering] .current-price { animation: price-land 400ms 120ms var(--ease) both; }
-    .course-row.has-offer[data-entering] .current-price { animation-delay: 600ms; }
-    .course-row.has-offer[data-entering] .price-drop { display: flex; animation: regular-drop 750ms var(--ease) both; }
-    .course-row.has-offer[data-entering] .current-price-text { animation: detail-reveal 260ms 605ms var(--ease) both; }
-    .course-row.has-offer[data-entering] .base-price-text { display: inline; animation: base-label 730ms both; }
-    .course-row.has-offer[data-entering] .later-price { animation: detail-reveal 260ms 605ms var(--ease) both; }
-    .course-row.has-offer[data-entering] .later-price bdi::after { animation: strike-price 260ms 745ms var(--ease) both; }
-    .course-row.has-offer[data-entering] .price-savings { animation: price-land 390ms 820ms var(--ease) both; }
-    @keyframes regular-drop {
-      0%, 10% { opacity: 0; transform: translateY(-34px) scale(.95); }
-      39% { opacity: 1; transform: translateY(2px); }
-      53%, 75% { opacity: 1; transform: none; }
-      100% { opacity: 0; transform: translateY(24px) scale(.72); }
-    }
-    @keyframes price-land { from { opacity: 0; transform: translateY(-16px) scale(.94); } to { opacity: 1; transform: none; } }
-    @keyframes base-label { 0%, 12%, 81%, 100% { opacity: 0; } 32%, 70% { opacity: 1; } }
-    @keyframes detail-reveal { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes strike-price { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-    .ticket-side {
-      display: grid; align-content: center; justify-items: start; gap: 20px;
-      border-inline-start: 1px dashed #b3a995; background: #eee5d6;
-    }
-    .duration-block { width: min(100%, 236px); }
-    .duration-block > span { display: block; color: var(--muted); font-size: .79rem; font-weight: 700; }
-    .duration-length { display: flex; align-items: baseline; gap: 7px; font-size: 1rem; line-height: 1.14; }
-    .duration-length bdi { font-size: clamp(1.87rem, 4vw, 3.08rem); letter-spacing: -.08em; }
+    .course-row.has-offer[data-pricing] :is(.current-price, .current-price-text, .later-price, .price-savings) { opacity: 0; }
+    .course-row.has-offer[data-pricing] .price-drop { display: flex; animation: regular-drop 355ms var(--ease) both; }
+    .course-row.has-offer[data-pricing] .base-price-text { display: inline; }
+    .course-row.has-offer[data-pricing="strike"] .price-strike { animation: strike-price 260ms var(--ease) both; }
+    .course-row.has-offer[data-pricing="subtract"] .price-drop { color: var(--chapter-accent); }
+    .course-row.has-offer[data-pricing="subtract"] .current-price-text { opacity: 1; }
+    .course-row.has-offer[data-pricing="subtract"] .base-price-text { display: none; }
+    .course-row.has-offer[data-pricing="subtract"] .price-savings { opacity: 1; animation: saving-pop 340ms var(--ease) both; }
+    .course-row.has-offer[data-settled] .later-price { animation: offer-settle 290ms var(--ease) both; }
+    @keyframes regular-drop { from { opacity: 0; transform: translateY(-28px) scale(.94); } to { opacity: 1; transform: none; } }
+    @keyframes strike-price { from { opacity: 1; transform: scaleX(0) rotate(-7deg); } to { opacity: 1; transform: scaleX(1) rotate(-7deg); } }
+    @keyframes saving-pop { 0% { opacity: 0; transform: translateY(7px) scale(.88); } 67% { opacity: 1; transform: scale(1.04); } 100% { transform: none; } }
+    @keyframes offer-settle { from { opacity: 0; transform: translateY(-7px); } to { opacity: 1; transform: none; } }
     .week-marks { position: relative; display: flex; gap: 4px; height: 8px; margin-block-start: 10px; }
-    .week-marks i { flex: 1; border-radius: 2px; background: #a48755; }
+    .week-marks i { flex: 1; border-radius: 2px; background: var(--chapter-line); }
     .week-runner {
       position: absolute; top: 50%; right: 0; z-index: 1; width: 9px; aspect-ratio: 1;
       border: 1px solid #fff2dd; border-radius: 50%; background: var(--red); transform: translate(50%, -50%); opacity: 0;
     }
-    .book { width: min(100%, 236px); justify-content: space-between; background: var(--action); color: white; }
+    .book { width: min(100%, 236px); margin-block-start: 14px; justify-content: space-between; background: var(--action); color: white; }
     .book:hover { background: #921821; }
-    .joining-cue { display: flex; justify-content: flex-end; margin-block-start: 20px; }
-    .joining-cue a { display: inline-flex; gap: 7px; align-items: center; min-height: 44px; font-size: .89rem; font-weight: 700; }
-    .joining-cue a:hover { text-decoration: underline; text-underline-offset: 4px; }
-    .joining-cue .arrow { color: var(--action); }
 
     .method {
       position: relative; isolation: isolate; overflow: clip; padding-block: clamp(65px, 9.1vw, 130px);
       background: var(--ink); color: var(--paper); text-align: center;
     }
-    .method.is-scroll-scene { background: #eae3d5; }
+    .method.is-scroll-scene { background: #f2e9db; }
     .scene-curtain { position: absolute; inset: 0; z-index: -1; display: none; pointer-events: none; }
     .is-scroll-scene .scene-curtain { display: block; }
     .scene-red { background: var(--red); clip-path: circle(var(--red-radius, 0px) at 50% 20%); }
@@ -259,15 +303,15 @@
 
     @media (max-width: 620px) {
       .course-header { align-items: start; flex-direction: column; }
-      .course-row { min-height: auto; }
-      .ticket-side { gap: 14px; }
+      .course-row { min-height: max(660px, 100svh); }
+      .chapter-inner { grid-template-columns: minmax(0, 1fr); gap: 26px; padding-block: 36px 80px; }
+      .chapter-identity h3 { font-size: clamp(4.5rem, 19.5vw, 7rem); }
+      .duration-block { margin-block-start: 18px; }
+      .chapter-summary { margin-block-start: 10px; }
       .week-marks { gap: 2px; }
-      .book { gap: 5px; padding-inline: 8px; font-size: .76rem; }
       .contact-inner { flex-direction: column; align-items: flex-start; }
     }
     @media (max-width: 490px) {
-      .course-row { grid-template-columns: 1fr; }
-      .ticket-side { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; border-inline-start: 0; border-block-start: 1px dashed #b3a995; }
       .method-title { font-size: clamp(1.95rem, 7.8vw, 2.4rem); }
       .branch-map { padding-block-start: 28px; }
       .branch-stem { height: 23px; }
@@ -283,8 +327,8 @@
       .method.is-scroll-scene { background: var(--ink); }
       .is-scroll-scene .scene-curtain { display: none; }
       .is-scroll-scene .method-copy, .branch-map[data-branch="pending"] :is(.branch-stem, .phrase-list, .branch-node) { opacity: 1; transform: none; }
-      .course-list[data-motion] .course-row { scale: 1; }
-      .course-row.has-offer[data-entering] :is(.price-drop, .base-price-text) { display: none; }
+      .course-row[data-arriving]::after, .course-row.has-offer[data-pricing] :is(.price-drop, .base-price-text) { display: none; }
+      .course-row.has-offer[data-pricing] :is(.current-price, .current-price-text, .later-price, .price-savings) { opacity: 1; }
       .offer-bar[data-badge="pending"] .offer-label { opacity: 1; }
     }
   </style>
@@ -301,7 +345,7 @@
     </section>
 
     <section class="courses" id="courses" aria-labelledby="courses-title" tabindex="-1">
-      <div class="wrap">
+      <div class="wrap course-intro">
         <div class="course-header">
           <h2 id="courses-title">اختار كورسك.</h2>
           <p>أونلاين بشرح بالمصري · الأسعار بالجنيه المصري</p>
@@ -310,84 +354,130 @@
           <p class="offer-label">خصم <bdi class="latin">500</bdi> جنيه</p>
           <p class="offer-period">عرض آخر السنة لفترة محدودة</p>
         </div>
-        <div class="course-list">
-          <article class="course-row" id="course-a1" data-course="A1" data-price="3500" data-offer="3000" aria-labelledby="name-a1">
+        <nav class="course-jump" aria-label="روح مباشرة للكورس">
+          <a class="latin" href="#course-a1" data-scroll>A1</a>
+          <a class="latin" href="#course-a2" data-scroll>A2</a>
+          <a class="latin" href="#course-b1" data-scroll>B1</a>
+          <a class="latin" href="#course-b2" data-scroll>B2</a>
+          <a href="#course-speaking" data-scroll>المحادثة</a>
+        </nav>
+      </div>
+      <div class="course-list">
+        <article class="course-row" id="course-a1" data-course="A1" data-price="3500" data-offer="3000" data-effect="zoom-in" aria-labelledby="name-a1" tabindex="-1">
+          <div class="wrap chapter-inner">
+            <div class="chapter-identity">
+              <h3 id="name-a1"><bdi class="latin">A1</bdi></h3>
+              <p class="chapter-summary">ابدأ من الصفر</p>
+              <div class="duration-block">
+                <span>مدة الكورس</span>
+                <strong class="duration-length"><bdi class="latin">11</bdi> أسبوع</strong>
+                <div class="week-marks" aria-hidden="true"></div>
+              </div>
+            </div>
             <div class="ticket-main">
-              <div class="ticket-heading"><h3 id="name-a1"><bdi class="latin">A1</bdi></h3><p>ابدأ من الصفر</p></div>
               <p class="price-label">سعر الكورس</p>
               <div class="price-pair">
                 <p class="current-price"><bdi class="latin" data-current-price>3,500</bdi><small>جنيه</small></p>
                 <p class="later-price" data-later-price hidden>بعد العرض <bdi class="latin">3,500</bdi> جنيه</p>
               </div>
               <p class="price-savings" hidden>بتوفّر <bdi class="latin">500</bdi> جنيه</p>
-            </div>
-            <div class="ticket-side">
-              <div class="duration-block"><span>مدة الكورس</span><strong class="duration-length"><bdi class="latin">11</bdi> أسبوع</strong><div class="week-marks" aria-hidden="true"></div></div>
               <a class="button book" href="https://wa.me/491634779728" data-book aria-label="احجز كورس A1 على واتساب">احجز على واتساب <span class="arrow" aria-hidden="true">↗</span></a>
             </div>
-          </article>
-          <article class="course-row" id="course-a2" data-course="A2" data-price="4000" data-offer="3500" aria-labelledby="name-a2">
+          </div>
+          <a class="chapter-next" href="#course-a2" data-scroll>التالي <bdi>A2</bdi> <span class="arrow" aria-hidden="true">↓</span></a>
+        </article>
+        <article class="course-row" id="course-a2" data-course="A2" data-price="4000" data-offer="3500" data-effect="zoom-out" aria-labelledby="name-a2" tabindex="-1">
+          <div class="wrap chapter-inner">
+            <div class="chapter-identity">
+              <h3 id="name-a2"><bdi class="latin">A2</bdi></h3>
+              <p class="chapter-summary">اتكلّم عن يومك</p>
+              <div class="duration-block">
+                <span>مدة الكورس</span>
+                <strong class="duration-length"><bdi class="latin">11</bdi> أسبوع</strong>
+                <div class="week-marks" aria-hidden="true"></div>
+              </div>
+            </div>
             <div class="ticket-main">
-              <div class="ticket-heading"><h3 id="name-a2"><bdi class="latin">A2</bdi></h3><p>اتكلّم عن يومك</p></div>
               <p class="price-label">سعر الكورس</p>
               <div class="price-pair">
                 <p class="current-price"><bdi class="latin" data-current-price>4,000</bdi><small>جنيه</small></p>
                 <p class="later-price" data-later-price hidden>بعد العرض <bdi class="latin">4,000</bdi> جنيه</p>
               </div>
               <p class="price-savings" hidden>بتوفّر <bdi class="latin">500</bdi> جنيه</p>
-            </div>
-            <div class="ticket-side">
-              <div class="duration-block"><span>مدة الكورس</span><strong class="duration-length"><bdi class="latin">11</bdi> أسبوع</strong><div class="week-marks" aria-hidden="true"></div></div>
               <a class="button book" href="https://wa.me/491634779728" data-book aria-label="احجز كورس A2 على واتساب">احجز على واتساب <span class="arrow" aria-hidden="true">↗</span></a>
             </div>
-          </article>
-          <article class="course-row" id="course-b1" data-course="B1" data-price="4500" data-offer="4000" aria-labelledby="name-b1">
+          </div>
+          <a class="chapter-next" href="#course-b1" data-scroll>التالي <bdi>B1</bdi> <span class="arrow" aria-hidden="true">↓</span></a>
+        </article>
+        <article class="course-row" id="course-b1" data-course="B1" data-price="4500" data-offer="4000" data-effect="drop" aria-labelledby="name-b1" tabindex="-1">
+          <div class="wrap chapter-inner">
+            <div class="chapter-identity">
+              <h3 id="name-b1"><bdi class="latin">B1</bdi></h3>
+              <p class="chapter-summary">اتصرّف بالألماني</p>
+              <div class="duration-block">
+                <span>مدة الكورس</span>
+                <strong class="duration-length"><bdi class="latin">11</bdi> أسبوع</strong>
+                <div class="week-marks" aria-hidden="true"></div>
+              </div>
+            </div>
             <div class="ticket-main">
-              <div class="ticket-heading"><h3 id="name-b1"><bdi class="latin">B1</bdi></h3><p>اتصرّف بالألماني</p></div>
               <p class="price-label">سعر الكورس</p>
               <div class="price-pair">
                 <p class="current-price"><bdi class="latin" data-current-price>4,500</bdi><small>جنيه</small></p>
                 <p class="later-price" data-later-price hidden>بعد العرض <bdi class="latin">4,500</bdi> جنيه</p>
               </div>
               <p class="price-savings" hidden>بتوفّر <bdi class="latin">500</bdi> جنيه</p>
-            </div>
-            <div class="ticket-side">
-              <div class="duration-block"><span>مدة الكورس</span><strong class="duration-length"><bdi class="latin">11</bdi> أسبوع</strong><div class="week-marks" aria-hidden="true"></div></div>
               <a class="button book" href="https://wa.me/491634779728" data-book aria-label="احجز كورس B1 على واتساب">احجز على واتساب <span class="arrow" aria-hidden="true">↗</span></a>
             </div>
-          </article>
-          <article class="course-row" id="course-b2" data-course="B2" data-price="5000" data-offer="4500" aria-labelledby="name-b2">
+          </div>
+          <a class="chapter-next" href="#course-b2" data-scroll>التالي <bdi>B2</bdi> <span class="arrow" aria-hidden="true">↓</span></a>
+        </article>
+        <article class="course-row" id="course-b2" data-course="B2" data-price="5000" data-offer="4500" data-effect="wipe" aria-labelledby="name-b2" tabindex="-1">
+          <div class="wrap chapter-inner">
+            <div class="chapter-identity">
+              <h3 id="name-b2"><bdi class="latin">B2</bdi></h3>
+              <p class="chapter-summary">عبّر عن رأيك</p>
+              <div class="duration-block">
+                <span>مدة الكورس</span>
+                <strong class="duration-length"><bdi class="latin">11</bdi> أسبوع</strong>
+                <div class="week-marks" aria-hidden="true"></div>
+              </div>
+            </div>
             <div class="ticket-main">
-              <div class="ticket-heading"><h3 id="name-b2"><bdi class="latin">B2</bdi></h3><p>عبّر عن رأيك</p></div>
               <p class="price-label">سعر الكورس</p>
               <div class="price-pair">
                 <p class="current-price"><bdi class="latin" data-current-price>5,000</bdi><small>جنيه</small></p>
                 <p class="later-price" data-later-price hidden>بعد العرض <bdi class="latin">5,000</bdi> جنيه</p>
               </div>
               <p class="price-savings" hidden>بتوفّر <bdi class="latin">500</bdi> جنيه</p>
-            </div>
-            <div class="ticket-side">
-              <div class="duration-block"><span>مدة الكورس</span><strong class="duration-length"><bdi class="latin">11</bdi> أسبوع</strong><div class="week-marks" aria-hidden="true"></div></div>
               <a class="button book" href="https://wa.me/491634779728" data-book aria-label="احجز كورس B2 على واتساب">احجز على واتساب <span class="arrow" aria-hidden="true">↗</span></a>
             </div>
-          </article>
-          <article class="course-row" id="course-speaking" data-course="المحادثة" data-price="2500" data-offer="2000" aria-labelledby="name-speaking">
+          </div>
+          <a class="chapter-next" href="#course-speaking" data-scroll>التالي <bdi>المحادثة</bdi> <span class="arrow" aria-hidden="true">↓</span></a>
+        </article>
+        <article class="course-row" id="course-speaking" data-course="المحادثة" data-price="2500" data-offer="2000" data-effect="iris" aria-labelledby="name-speaking" tabindex="-1">
+          <div class="wrap chapter-inner">
+            <div class="chapter-identity">
+              <h3 id="name-speaking">المحادثة</h3>
+              <p class="chapter-summary">تدريب على الكلام</p>
+              <div class="duration-block">
+                <span>مدة الكورس</span>
+                <strong class="duration-length"><bdi class="latin">4</bdi> أسابيع</strong>
+                <div class="week-marks" aria-hidden="true"></div>
+              </div>
+            </div>
             <div class="ticket-main">
-              <div class="ticket-heading"><h3 id="name-speaking">المحادثة</h3><p>تدريب على الكلام</p></div>
               <p class="price-label">سعر الكورس</p>
               <div class="price-pair">
                 <p class="current-price"><bdi class="latin" data-current-price>2,500</bdi><small>جنيه</small></p>
                 <p class="later-price" data-later-price hidden>بعد العرض <bdi class="latin">2,500</bdi> جنيه</p>
               </div>
               <p class="price-savings" hidden>بتوفّر <bdi class="latin">500</bdi> جنيه</p>
-            </div>
-            <div class="ticket-side">
-              <div class="duration-block"><span>مدة الكورس</span><strong class="duration-length"><bdi class="latin">4</bdi> أسابيع</strong><div class="week-marks" aria-hidden="true"></div></div>
               <a class="button book" href="https://wa.me/491634779728" data-book aria-label="احجز كورس المحادثة على واتساب">احجز على واتساب <span class="arrow" aria-hidden="true">↗</span></a>
             </div>
-          </article>
-        </div>
-        <div class="joining-cue"><a href="#method" data-scroll>هتتعلّم معانا إزاي؟ <span class="arrow" aria-hidden="true">↓</span></a></div>
+          </div>
+          <a class="chapter-next" href="#method" data-scroll>هتتعلّم معانا إزاي؟ <span class="arrow" aria-hidden="true">↓</span></a>
+        </article>
       </div>
     </section>
 
@@ -553,6 +643,39 @@
       ], { delay, duration: tickInterval * marks.length + 100, easing: 'linear' });
     }
 
+    function playPrice(row) {
+      if (reducedMotion.matches || !row.classList.contains('has-offer')) return;
+      const standard = Number(row.dataset.price);
+      const offer = Number(row.dataset.offer);
+      const display = row.querySelector('.price-drop bdi');
+      const started = performance.now();
+      const strikeAt = 595;
+      const subtractAt = 895;
+      const settleAt = 1385;
+      row.dataset.pricing = 'drop';
+
+      function step(now) {
+        const elapsed = now - started;
+        if (elapsed >= settleAt || reducedMotion.matches || !row.classList.contains('has-offer')) {
+          delete row.dataset.pricing;
+          row.setAttribute('data-settled', '');
+          return;
+        }
+        if (elapsed >= subtractAt) {
+          row.dataset.pricing = 'subtract';
+          const progress = (elapsed - subtractAt) / (settleAt - subtractAt);
+          const steps = 18;
+          const rounded = Math.round((1 - (1 - progress) ** 2) * steps) / steps;
+          display.textContent = formatPrice.format(Math.round(standard - (standard - offer) * rounded));
+        } else if (elapsed >= strikeAt) {
+          row.dataset.pricing = 'strike';
+        }
+        requestAnimationFrame(step);
+      }
+
+      requestAnimationFrame(step);
+    }
+
     for (const row of rows) {
       const label = row.querySelector('.price-label');
       const currentLabel = document.createElement('span');
@@ -565,11 +688,18 @@
       label.replaceChildren(currentLabel, baseLabel);
 
       const price = row.querySelector('.current-price');
-      const restingPrice = price.cloneNode(true);
-      restingPrice.className = 'price-drop';
-      restingPrice.setAttribute('aria-hidden', 'true');
-      restingPrice.querySelector('[data-current-price]').removeAttribute('data-current-price');
-      price.parentElement.append(restingPrice);
+      const animatedPrice = price.cloneNode(true);
+      animatedPrice.className = 'price-drop';
+      animatedPrice.setAttribute('aria-hidden', 'true');
+      const amount = animatedPrice.querySelector('[data-current-price]');
+      amount.removeAttribute('data-current-price');
+      const figures = document.createElement('span');
+      figures.className = 'price-figures';
+      const strike = document.createElement('span');
+      strike.className = 'price-strike';
+      amount.before(figures);
+      figures.append(amount, strike);
+      price.parentElement.append(animatedPrice);
 
       const weekCount = Number(row.querySelector('.duration-length bdi').textContent);
       const marks = Array.from({ length: weekCount }, () => document.createElement('i'));
@@ -579,21 +709,29 @@
     }
 
     if (!reducedMotion.matches && 'IntersectionObserver' in window) {
-      courseList.setAttribute('data-motion', '');
-      const played = new WeakSet();
-      const observer = new IntersectionObserver(entries => {
+      const chapterObserver = new IntersectionObserver(entries => {
         for (const entry of entries) {
+          if (!entry.isIntersecting || entry.intersectionRatio < .24 || reducedMotion.matches) continue;
           const row = entry.target;
-          const visible = entry.isIntersecting && entry.intersectionRatio >= .26;
-          row.classList.toggle('is-in-view', visible);
-          if (!visible || played.has(row) || reducedMotion.matches) continue;
-          played.add(row);
-          row.setAttribute('data-entering', '');
-          playWeeks(row, 295);
-          setTimeout(() => { row.removeAttribute('data-entering'); }, 1250);
+          chapterObserver.unobserve(row);
+          row.setAttribute('data-arriving', '');
+          playWeeks(row, 360);
+          setTimeout(() => { row.removeAttribute('data-arriving'); }, 825);
         }
-      }, { rootMargin: '-11% 0px -14% 0px', threshold: .26 });
-      for (const row of rows) observer.observe(row);
+      }, { rootMargin: '0px 0px -10% 0px', threshold: .24 });
+
+      const priceObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting || entry.intersectionRatio < .8 || reducedMotion.matches) continue;
+          priceObserver.unobserve(entry.target);
+          playPrice(entry.target.closest('.course-row'));
+        }
+      }, { rootMargin: '-7% 0px -12% 0px', threshold: .8 });
+
+      for (const row of rows) {
+        chapterObserver.observe(row);
+        priceObserver.observe(row.querySelector('.price-pair'));
+      }
     }
 
     renderPrices();
