@@ -160,17 +160,19 @@ h2, h3, .big, .button, .nav { font-family: Alexandria, 'IBM Plex Sans Arabic', T
 .p-umgang { --bg: var(--ink); --fg: #fff; --line: #ffffff40; --talk: var(--red); --talk-fg: #fff; --talk-line: #ffffff66; --btn: var(--gold); --btn-fg: var(--ink); --mark: #ff5a5f; }
 .p-b1 { --bg: var(--ink); --fg: #fff; --line: #ffffff40; --talk: var(--gold); --talk-fg: var(--ink); --talk-line: #11121440; --btn: var(--red); --btn-fg: #fff; --talk-btn: var(--ink); --talk-btn-fg: #fff; --mark: #ff5a5f; }
 .p-b2 { --bg: var(--red); --fg: #fff; --line: #ffffff66; --talk: var(--paper); --talk-fg: var(--ink); --talk-line: #11121433; --btn: #fff; --btn-fg: var(--ink); --talk-btn: var(--red); --talk-btn-fg: #fff; --mark: var(--gold); }
+.p-private { --bg: var(--red); --fg: #fff; --line: #ffffff66; }
 .level { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
 .level-head h2 { display: grid; }
 .level-code { display: inline-flex; direction: ltr; width: max-content; justify-self: center; overflow: clip; overflow-clip-margin: 0; font-size: clamp(8.2rem, 43vw, 17rem); font-weight: 800; line-height: .84; letter-spacing: -.065em; padding: .02em .07em .03em .01em; }
 .level-code.word { font-size: clamp(1.7rem, 9.9vw, 7.4rem); line-height: 1.3; letter-spacing: -.055em; }
+.level-code.ar { direction: rtl; font-size: clamp(4.4rem, 24vw, 11rem); line-height: 1.6; letter-spacing: 0; }
 .pairs { margin-block-start: 8px; }
 .pairs li { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; padding-block: 12px; font-family: Alexandria, sans-serif; font-size: clamp(1.15rem, 2vw, 1.5rem); }
 .pairs li + li { border-block-start: 1px solid var(--talk-line); }
 .pairs strong { font-weight: 800; }
 .pairs .icon { width: .85em; height: .85em; }
 .level-code i { font-style: normal; display: block; }
-.level-line { margin-block-start: 14px; font-size: clamp(1.65rem, 4vw, 2.9rem); font-weight: 700; line-height: 1.35; }
+.level-line { text-wrap: balance; margin-block-start: 14px; font-size: clamp(1.65rem, 4vw, 2.9rem); font-weight: 700; line-height: 1.35; }
 .level-goal { max-width: 32em; margin: 6px auto 0; text-wrap: balance; }
 .course h3, .talk h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 700; line-height: 1.4; }
 .course { padding-block-start: 18px; border-block-start: 3px solid var(--fg); }
@@ -217,6 +219,10 @@ details[open] summary::after { rotate: 225deg; translate: 0 2px; }
 .enter { margin-block-start: 24px; }
 .enter .button { width: min(100%, 460px); min-height: 72px; background: var(--ink); color: #fff; font-size: 1.35rem; }
 .enter .button:hover { background: var(--red); }
+.p-private .enter { margin: 0; text-align: center; }
+.p-private .enter .button { background: var(--gold); color: var(--ink); }
+.p-private .enter .button:hover { background: #fff; }
+.p-private .level-goal { font-size: clamp(1.08rem, 1.7vw, 1.35rem); }
 .enter p { margin-block-start: 10px; }
 .more { display: grid; width: min(100%, 760px); margin: 22px auto 0; }
 .more details { margin: 0; border-color: #11121433; }
@@ -310,7 +316,7 @@ details[open] summary::after { rotate: 225deg; translate: 0 2px; }
         <h2 class="rise">اختار مستواك</h2>
         <p class="chooser-note rise">كله أونلاين بشرح بالمصري، ومع كل مستوى كورس محادثة. الأسعار بالجنيه المصري.</p>
         <ul class="level-list"><li class="rise"><a href="#course-a1" data-scroll><span class="big" dir="ltr">A1</span><span class="line">ابدأ من الصفر</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a></li><li class="rise"><a href="#course-a2" data-scroll><span class="big" dir="ltr">A2</span><span class="line">اتكلّم عن يومك</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a></li><li class="rise"><a href="#course-b1" data-scroll><span class="big" dir="ltr">B1</span><span class="line">اتصرّف بالألماني</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a></li><li class="rise"><a href="#course-b2" data-scroll><span class="big" dir="ltr">B2</span><span class="line">عبّر عن رأيك</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a></li></ul>
-        <p class="extra rise"><a href="#course-aussprache" data-scroll>كورس النطق</a><a href="#course-umgang" data-scroll>كورس العامية الألمانية</a></p>
+        <p class="extra rise"><a href="#course-aussprache" data-scroll>النطق</a><a href="#course-umgang" data-scroll>العامية الألمانية</a><a href="#course-private" data-scroll>برايفت</a></p>
         <p class="offer rise" hidden><strong>خصم <bdi data-saving></bdi> جنيه</strong> <span><span data-offer-text></span>، على كورسات المستويات</span></p>
       </div></div>
     </section>
@@ -506,6 +512,17 @@ details[open] summary::after { rotate: 225deg; translate: 0 2px; }
       </div>
     </div></section>
 
+    <span class="anchor" id="course-private"></span>
+    <section class="panel p-private" aria-labelledby="name-private"><div class="panel-body">
+      <div class="wrap level">
+        <div class="level-head">
+          <h2 id="name-private"><span class="level-code ar"><i>برايفت</i></span> <span class="level-line">لكل المستويات، من <bdi>A1</bdi> لحد <bdi>B2</bdi></span></h2>
+          <p class="level-goal">حابب تاخد كورس برايفت؟ ابعتلنا، وهتعرف كل التفاصيل.</p>
+        </div>
+        <div class="enter"><a class="button" data-private href="#contact">كلّمنا على واتساب <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 18 6 6M6 15V6h9"/></svg></a></div>
+      </div>
+    </div></section>
+
     <span class="anchor" id="community"></span>
     <section class="panel community" aria-labelledby="community-title"><div class="panel-body">
       <div class="wrap join">
@@ -581,6 +598,7 @@ if (untilEnd > 0 && untilEnd <= 2147483647) setTimeout(renderPrices, untilEnd + 
 addEventListener('pageshow', renderPrices);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) renderPrices(); });
 $('[data-community]').href = SETTINGS.community;
+$('[data-private]').href = whatsapp('أهلًا Sprachweg، حابب آخد كورس برايفت. ممكن أعرف التفاصيل؟');
 $('[data-ask]').href = whatsapp('أهلًا Sprachweg، عايز أتعلم ألماني ومحتاج مساعدة أختار الكورس المناسب.');
 
 /* ---------- الحركة ---------- */
