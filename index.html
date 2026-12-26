@@ -35,7 +35,9 @@
         a1: { course: { offer: 3000, regular: 3500 }, talk: { offer: 1000, regular: 1000 } },
         a2: { course: { offer: 3500, regular: 4000 }, talk: { offer: 1500, regular: 1500 } },
         b1: { course: { offer: 4000, regular: 4500 }, talk: { offer: 2000, regular: 2000 } },
-        b2: { course: { offer: 4500, regular: 5000 }, talk: { offer: 2000, regular: 2000 } }
+        b2: { course: { offer: 4500, regular: 5000 }, talk: { offer: 2000, regular: 2000 } },
+        aussprache: { course: { offer: 1200, regular: 1200 } },   // كورس النطق
+        umgang:     { course: { offer: 2000, regular: 2000 } }    // كورس العامية الألمانية
       }
     };
     /* ================== آخر الإعدادات ================== */
@@ -64,7 +66,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, p, ul, ol { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
-body { background: var(--ink); color: var(--ink); overflow-x: clip; }
+body { background: var(--ink); color: var(--ink); overflow-x: clip; text-align: center; }
 a { color: inherit; text-decoration: none; }
 section:focus { outline: none; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
@@ -131,18 +133,22 @@ h2, h3, .big, .button, .nav { font-family: Alexandria, 'IBM Plex Sans Arabic', T
 .hero-scroll .icon { color: var(--red); }
 
 /* ---------- الشاشة الحمرا: اختار مستواك ---------- */
-.chooser { background: var(--red); color: #fff; display: grid; align-items: center; min-height: 100svh; padding-block: 34px 30px; }
+.chooser { background: var(--red); color: #fff; display: grid; align-items: center; min-height: 100svh; padding-block: 22px; }
 .chooser h2 { font-size: clamp(2.1rem, 6.2vw, 4.6rem); font-weight: 800; line-height: 1.25; }
-.chooser-note { font-size: clamp(.94rem, 1.5vw, 1.12rem); }
+.chooser-note { text-wrap: balance; font-size: clamp(.94rem, 1.5vw, 1.12rem); }
 .level-list { margin-block-start: clamp(12px, 2.4vh, 26px); border-block-start: 2px solid #fff; }
 .level-list a {
-  display: grid; grid-template-columns: minmax(2.1em, auto) 1fr auto; align-items: center; gap: clamp(14px, 3vw, 44px);
-  min-height: clamp(62px, 11.2svh, 108px); border-block-end: 1px solid #ffffff73; transition: padding .35s var(--ease), background-color .35s var(--ease), color .35s var(--ease);
+  display: flex; align-items: center; justify-content: center; gap: clamp(14px, 2.4vw, 34px);
+  min-height: clamp(54px, 10.4svh, 104px); border-block-end: 1px solid #ffffff73; transition: gap .35s var(--ease), background-color .35s var(--ease), color .35s var(--ease);
 }
-.level-list a:hover, .level-list a:focus-visible { padding-inline: 18px; background: #fff; color: var(--red); outline: none; }
+.level-list a:hover, .level-list a:focus-visible { gap: clamp(22px, 3.4vw, 52px); background: #fff; color: var(--red); outline: none; }
 .level-list .big { font-size: clamp(2.2rem, min(9.4vw, 8.4svh), 5rem); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
 .level-list .line { font-size: clamp(1rem, 2vw, 1.5rem); font-weight: 600; }
-.offer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-block-start: clamp(14px, 2.6vh, 28px); font-weight: 600; }
+.extra { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-block-start: clamp(12px, 2vh, 22px); }
+.extra a { display: grid; place-items: center; min-height: 44px; padding: 4px 16px; border: 1.5px solid #fff; border-radius: 40px; font-size: .95rem; font-weight: 600; transition: background-color .25s, color .25s; }
+.extra a:hover { background: #fff; color: var(--red); }
+.offer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; margin-block-start: clamp(10px, 2vh, 24px); font-weight: 600; }
+.offer > span { text-wrap: balance; }
 .offer strong { padding: 5px 16px; border-radius: 40px; background: var(--gold); color: var(--ink); font-family: Alexandria, sans-serif; font-weight: 800; }
 
 /* ---------- المستويات ---------- */
@@ -150,36 +156,45 @@ h2, h3, .big, .button, .nav { font-family: Alexandria, 'IBM Plex Sans Arabic', T
 .panel-body { position: relative; min-height: 100svh; display: grid; align-items: center; padding-block: 92px 64px; background: var(--bg); color: var(--fg); border-radius: 30px 30px 0 0; overflow: clip; }
 .p-a1 { --bg: var(--paper); --fg: var(--ink); --line: #11121433; --talk: var(--ink); --talk-fg: #fff; --talk-line: #ffffff40; --btn: var(--red); --btn-fg: #fff; --talk-btn: var(--gold); --talk-btn-fg: var(--ink); --mark: var(--red); }
 .p-a2 { --bg: var(--gold); --fg: var(--ink); --line: #11121440; --talk: #fff; --talk-fg: var(--ink); --talk-line: #11121433; --btn: var(--ink); --btn-fg: #fff; --talk-btn: var(--red); --talk-btn-fg: #fff; --mark: var(--red); }
+.p-aussprache { --bg: var(--gold); --fg: var(--ink); --line: #11121440; --talk: var(--ink); --talk-fg: #fff; --talk-line: #ffffff40; --btn: var(--red); --btn-fg: #fff; --mark: var(--red); }
+.p-umgang { --bg: var(--ink); --fg: #fff; --line: #ffffff40; --talk: var(--red); --talk-fg: #fff; --talk-line: #ffffff66; --btn: var(--gold); --btn-fg: var(--ink); --mark: #ff5a5f; }
 .p-b1 { --bg: var(--ink); --fg: #fff; --line: #ffffff40; --talk: var(--gold); --talk-fg: var(--ink); --talk-line: #11121440; --btn: var(--red); --btn-fg: #fff; --talk-btn: var(--ink); --talk-btn-fg: #fff; --mark: #ff5a5f; }
 .p-b2 { --bg: var(--red); --fg: #fff; --line: #ffffff66; --talk: var(--paper); --talk-fg: var(--ink); --talk-line: #11121433; --btn: #fff; --btn-fg: var(--ink); --talk-btn: var(--red); --talk-btn-fg: #fff; --mark: var(--gold); }
-.level { display: grid; gap: 26px; }
+.level { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
 .level-head h2 { display: grid; }
-.level-code { display: inline-flex; direction: ltr; width: max-content; justify-self: start; overflow: clip; overflow-clip-margin: 0; font-size: clamp(8.2rem, 43vw, 17rem); font-weight: 800; line-height: .84; letter-spacing: -.065em; padding: .02em .07em .03em 0; }
+.level-code { display: inline-flex; direction: ltr; width: max-content; justify-self: center; overflow: clip; overflow-clip-margin: 0; font-size: clamp(8.2rem, 43vw, 17rem); font-weight: 800; line-height: .84; letter-spacing: -.065em; padding: .02em .07em .03em .01em; }
+.level-code.word { font-size: clamp(1.7rem, 9.9vw, 7.4rem); line-height: 1.3; letter-spacing: -.055em; }
+.pairs { margin-block-start: 8px; }
+.pairs li { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; padding-block: 12px; font-family: Alexandria, sans-serif; font-size: clamp(1.15rem, 2vw, 1.5rem); }
+.pairs li + li { border-block-start: 1px solid var(--talk-line); }
+.pairs strong { font-weight: 800; }
+.pairs .icon { width: .85em; height: .85em; }
 .level-code i { font-style: normal; display: block; }
 .level-line { margin-block-start: 14px; font-size: clamp(1.65rem, 4vw, 2.9rem); font-weight: 700; line-height: 1.35; }
-.level-goal { max-width: 32em; margin-block-start: 6px; }
+.level-goal { max-width: 32em; margin: 6px auto 0; text-wrap: balance; }
 .course h3, .talk h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 700; line-height: 1.4; }
 .course { padding-block-start: 18px; border-block-start: 3px solid var(--fg); }
-.facts { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-block-start: 4px; overflow: clip; }
-.facts li { position: relative; font-weight: 600; }
-.facts li + li::before { content: ''; position: absolute; inset-inline-start: -11px; top: .72em; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
-.buy { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 22px; margin-block-start: 14px; }
+.facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-block-start: 8px; }
+.facts li { padding: 2px 13px 3px; border: 1px solid var(--line); border-radius: 30px; font-size: .94rem; font-weight: 600; }
+.talk .facts li { border-color: var(--talk-line); }
+.buy { display: grid; justify-items: center; gap: 14px; margin-block-start: 14px; }
 .price { line-height: 1.2; }
-.price .now { display: flex; align-items: baseline; gap: 8px; font-family: Alexandria, sans-serif; font-weight: 600; }
+.price .now { display: flex; align-items: baseline; justify-content: center; gap: 8px; font-family: Alexandria, sans-serif; font-weight: 600; }
 .price .now bdi { font-size: clamp(2.5rem, 5vw, 3.7rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.12; }
 .price .later { font-size: .95rem; }
 .price .later bdi { position: relative; font-family: Alexandria, sans-serif; font-weight: 600; }
 .price .later bdi::after { content: ''; position: absolute; inset: 48% -3px auto; height: 2.5px; border-radius: 3px; background: var(--mark); transform-origin: right; }
 .course .button { background: var(--btn); color: var(--btn-fg); }
 .course .button:hover { background: transparent; color: var(--fg); border-color: var(--fg); }
-.talk { --mark: var(--red); padding: 22px 22px 14px; border-radius: 30px 30px 30px 6px; background: var(--talk); color: var(--talk-fg); }
+.talk { --mark: var(--red); padding: 22px 22px 14px; border-radius: 30px; background: var(--talk); color: var(--talk-fg); }
 .p-a1 .talk { --mark: #ff5a5f; }
 .talk .button { background: var(--talk-btn); color: var(--talk-btn-fg); }
 .talk .button:hover { background: transparent; color: var(--talk-fg); border-color: var(--talk-fg); }
-.talk .about { margin-block-start: 4px; }
+.talk .about { margin-block-start: 10px; text-wrap: balance; }
+.buy .button { width: min(100%, 380px); }
 details { margin-block-start: 14px; border-block-start: 1px solid var(--line); }
 .talk details { border-color: var(--talk-line); }
-summary { display: flex; align-items: center; justify-content: space-between; min-height: 50px; font-weight: 600; cursor: pointer; list-style: none; }
+summary { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; font-weight: 600; cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 summary::after { content: ''; width: 9px; height: 9px; margin-inline: 6px; border: solid currentColor; border-width: 0 2.4px 2.4px 0; rotate: 45deg; translate: 0 -3px; transition: rotate .35s var(--ease), translate .35s var(--ease); }
 details[open] summary::after { rotate: 225deg; translate: 0 2px; }
@@ -188,11 +203,9 @@ details[open] summary::after { rotate: 225deg; translate: 0 2px; }
   details::details-content { height: 0; overflow: clip; transition: height .45s var(--ease), content-visibility .45s allow-discrete; }
   details[open]::details-content { height: auto; }
 }
-.topics { columns: 2; column-gap: 26px; padding-block: 2px 14px; counter-reset: t; }
-.topics li { counter-increment: t; display: flex; gap: 10px; break-inside: avoid; padding-block: 4px; line-height: 1.45; }
-.topics.weeks li::before { content: counter(t); min-width: 1.35em; font-family: Alexandria, sans-serif; font-weight: 800; }
-.talk .topics { columns: 1; }
-.talk .topics:not(.weeks) li::before { content: ''; flex: none; width: 8px; height: 8px; margin-block-start: .5em; border-radius: 50%; background: var(--mark); }
+.topics { padding-block: 2px 14px; counter-reset: t; }
+.topics li { counter-increment: t; padding-block: 4px; line-height: 1.45; }
+.topics.weeks li::before { content: counter(t); margin-inline-end: 9px; font-family: Alexandria, sans-serif; font-weight: 800; }
 
 /* ---------- المجتمع ---------- */
 .community .panel-body { --bg: #fff; --fg: var(--ink); }
@@ -205,31 +218,30 @@ details[open] summary::after { rotate: 225deg; translate: 0 2px; }
 .enter .button { width: min(100%, 460px); min-height: 72px; background: var(--ink); color: #fff; font-size: 1.35rem; }
 .enter .button:hover { background: var(--red); }
 .enter p { margin-block-start: 10px; }
-.more { display: grid; width: min(100%, 760px); margin: 22px auto 0; text-align: start; }
+.more { display: grid; width: min(100%, 760px); margin: 22px auto 0; }
 .more details { margin: 0; border-color: #11121433; }
 .more ul { padding-block-end: 14px; }
-.more li { position: relative; padding-block: 3px; padding-inline-start: 20px; }
-.more li::before { content: ''; position: absolute; inset-inline-start: 0; top: .78em; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+.more li { padding-block: 3px; }
 
 /* ---------- الطريقة ---------- */
 .method { position: relative; background: var(--ink); color: #fff; padding-block: clamp(84px, 12vw, 160px); }
-.method h2 { max-width: 15em; font-size: clamp(2.1rem, 5.4vw, 4.3rem); font-weight: 800; line-height: 1.35; text-wrap: balance; }
-.method-steps { margin-block-start: 12px; font-size: clamp(1.02rem, 1.6vw, 1.2rem); }
+.method h2 { max-width: 15em; margin-inline: auto; font-size: clamp(2.1rem, 5.4vw, 4.3rem); font-weight: 800; line-height: 1.35; text-wrap: balance; }
+.method-steps { text-wrap: balance; margin-block-start: 12px; font-size: clamp(1.02rem, 1.6vw, 1.2rem); }
 .phrases { margin-block-start: clamp(34px, 5vw, 70px); }
 .phrases li { display: grid; gap: 2px; padding-block: clamp(20px, 3vw, 36px); border-block-start: 1px solid #ffffff4d; opacity: var(--lit, 1); }
 .phrases .where { color: var(--gold); font-weight: 600; }
-.phrases .de { font-family: Alexandria, sans-serif; font-size: clamp(1.86rem, 7.2vw, 5.4rem); font-weight: 800; line-height: 1.15; letter-spacing: -.045em; text-align: right; }
+.phrases .de { font-family: Alexandria, sans-serif; font-size: clamp(1.86rem, 7.2vw, 5.4rem); font-weight: 800; line-height: 1.15; letter-spacing: -.045em; }
 .phrases .means { font-size: clamp(1.05rem, 1.8vw, 1.35rem); }
 
 /* ---------- الختام ---------- */
 .contact { background: var(--gold); padding-block: clamp(70px, 10vw, 140px); }
 .contact h2 { font-size: clamp(2.5rem, 8.6vw, 7rem); font-weight: 800; line-height: 1.3; text-wrap: balance; }
-.contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 26px; }
+.contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-block-start: 26px; }
 .contact .button { background: var(--ink); color: #fff; }
 .contact .button.line { background: transparent; color: var(--ink); border-color: var(--ink); }
 .contact .button:hover { background: var(--red); color: #fff; border-color: var(--red); }
 .footer { background: var(--gold); }
-.footer .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 78px; border-block-start: 2px solid var(--ink); }
+.footer .wrap { display: grid; justify-items: center; padding-block: 20px 14px; border-block-start: 2px solid var(--ink); }
 .footer .latin { font-size: 1.15rem; letter-spacing: -.05em; }
 .footer .latin::after { content: ''; display: inline-block; width: 7px; height: 7px; margin-inline-start: 5px; border-radius: 50%; background: var(--red); vertical-align: middle; }
 .footer a { padding-block: 10px; font-weight: 600; }
@@ -238,17 +250,15 @@ details[open] summary::after { rotate: 225deg; translate: 0 2px; }
 .nav { position: fixed; z-index: 30; top: max(12px, env(safe-area-inset-top)); left: 50%; translate: -50% -90px; visibility: hidden; border: 1px solid #ffffff38; border-radius: 40px; background: var(--ink); color: #fff; transition: translate .5s var(--ease), visibility 0s .5s; }
 .nav.on { translate: -50% 0; visibility: visible; transition: translate .5s var(--ease); }
 .nav ul { position: relative; display: flex; padding-inline: 8px; direction: ltr; }
-.nav a { display: grid; place-items: center; min-width: 50px; min-height: 48px; padding: 0 10px 6px; font-size: .92rem; font-weight: 700; }
+.nav a { display: grid; place-items: center; min-width: 46px; min-height: 48px; padding: 0 8px 6px; font-size: .92rem; font-weight: 700; }
 .nav-dot { position: absolute; left: 0; bottom: 8px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #ff3d45; transform: translateX(var(--x, 0)); transition: transform .55s var(--ease); }
 
 @media (min-width: 860px) {
-  .level { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 30px clamp(40px, 6vw, 96px); align-items: center; }
-  .level-offers { display: grid; gap: 28px; }
+  .level-code { font-size: clamp(9rem, 26svh, 14rem); }
+  .level-offers { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: start; }
+  .course { padding-block-start: 25px; }
   .talk { padding: 28px 32px 16px; }
   .more { grid-template-columns: 1fr 1fr; gap: 0 48px; align-items: start; }
-  .phrases li { grid-template-columns: 11em 1fr 11em; align-items: baseline; }
-  .phrases .de { text-align: center; }
-  .phrases .means { text-align: left; }
 }
 @media (max-width: 859px) { .level-offers { display: grid; gap: 26px; } }
 @media (max-width: 420px) { .buy .button { flex: 1 1 auto; } }
@@ -271,7 +281,7 @@ details[open] summary::after { rotate: 225deg; translate: 0 2px; }
 .motion [data-in="go"] .level-line { animation: up .7s .22s var(--ease) both; }
 .motion [data-in="go"] .level-goal { animation: up .7s .28s var(--ease) both; }
 .motion [data-in="go"] .course { animation: up .7s .34s var(--ease) both; }
-.motion [data-in="go"] .talk { animation: bubble .75s .5s var(--ease) both; transform-origin: 0 100%; }
+.motion [data-in="go"] .talk { animation: bubble .75s .5s var(--ease) both; transform-origin: 50% 100%; }
 .motion [data-in="go"] .later bdi::after { animation: strike .5s 1.05s var(--ease) both; }
 .motion [data-in="wait"].join .free { opacity: 0; }
 .motion [data-in="go"].join .free { animation: bubble .8s var(--ease) both; transform-origin: 50% 60%; }
@@ -285,7 +295,7 @@ details[open] summary::after { rotate: 225deg; translate: 0 2px; }
 </head>
 <body id="top">
   <a class="skip" href="#courses">انتقل للكورسات</a>
-  <nav class="nav" aria-label="روح مباشرة للمستوى"><ul><li><a href="#course-a1" data-scroll>A1</a></li><li><a href="#course-a2" data-scroll>A2</a></li><li><a href="#course-b1" data-scroll>B1</a></li><li><a href="#course-b2" data-scroll>B2</a></li><li><a href="#community" data-scroll>المجتمع</a></li><li class="nav-dot" aria-hidden="true"></li></ul></nav>
+  <nav class="nav" aria-label="روح مباشرة للمستوى"><ul><li><a href="#course-a1" data-scroll>A1</a></li><li><a href="#course-a2" data-scroll>A2</a></li><li><a href="#course-b1" data-scroll>B1</a></li><li><a href="#course-b2" data-scroll>B2</a></li><li><a href="#course-aussprache" data-scroll>إضافي</a></li><li><a href="#community" data-scroll>المجتمع</a></li><li class="nav-dot" aria-hidden="true"></li></ul></nav>
   <main>
    <div class="stack">
     <section class="stage" aria-labelledby="hero-title">
@@ -300,6 +310,7 @@ details[open] summary::after { rotate: 225deg; translate: 0 2px; }
         <h2 class="rise">اختار مستواك</h2>
         <p class="chooser-note rise">كله أونلاين بشرح بالمصري، ومع كل مستوى كورس محادثة. الأسعار بالجنيه المصري.</p>
         <ul class="level-list"><li class="rise"><a href="#course-a1" data-scroll><span class="big" dir="ltr">A1</span><span class="line">ابدأ من الصفر</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a></li><li class="rise"><a href="#course-a2" data-scroll><span class="big" dir="ltr">A2</span><span class="line">اتكلّم عن يومك</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a></li><li class="rise"><a href="#course-b1" data-scroll><span class="big" dir="ltr">B1</span><span class="line">اتصرّف بالألماني</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a></li><li class="rise"><a href="#course-b2" data-scroll><span class="big" dir="ltr">B2</span><span class="line">عبّر عن رأيك</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a></li></ul>
+        <p class="extra rise"><a href="#course-aussprache" data-scroll>كورس النطق</a><a href="#course-umgang" data-scroll>كورس العامية الألمانية</a></p>
         <p class="offer rise" hidden><strong>خصم <bdi data-saving></bdi> جنيه</strong> <span><span data-offer-text></span>، على كورسات المستويات</span></p>
       </div></div>
     </section>
@@ -442,6 +453,54 @@ details[open] summary::after { rotate: 225deg; translate: 0 2px; }
               <summary>هتتكلم في إيه؟</summary>
               <ol class="topics"><li>تحكي حاجة حصلتلك</li><li>تقول رأيك وسببه</li><li>تناقش وتعترض بأدب</li><li>موضوع جديد من غير تحضير</li></ol>
             </details>
+          </div>
+        </div>
+      </div>
+    </div></section>
+
+    <span class="anchor" id="course-aussprache"></span>
+    <section class="panel p-aussprache" aria-labelledby="name-aussprache"><div class="panel-body">
+      <div class="wrap level">
+        <div class="level-head">
+          <h2 id="name-aussprache"><span class="level-code word" lang="de"><i>Aussprache</i></span> <span class="level-line">النطق الألماني</span></h2>
+          <p class="level-goal">تنطق صح، وتفهم الكلام لما يتقال بسرعة.</p>
+        </div>
+        <div class="level-offers">
+          <div class="course">
+            <h3>كورس النطق</h3>
+            <ul class="facts"><li>4 أسابيع</li><li>لكل المستويات</li><li>أونلاين بشرح بالمصري</li></ul>
+            <div class="buy" data-price="aussprache.course" data-name="كورس النطق">
+              <div class="price"><p class="now"><bdi></bdi> جنيه</p><p class="later" hidden>بعد العرض <bdi></bdi> جنيه</p></div>
+              <a class="button" data-book href="#contact" aria-label="احجز كورس النطق على واتساب">احجز على واتساب <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 18 6 6M6 15V6h9"/></svg></a>
+            </div>
+          </div>
+          <div class="talk">
+            <h3>المكتوب حاجة، والمسموع حاجة تانية</h3>
+            <ul class="pairs" dir="ltr"><li><span lang="de">heißt du</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg><strong dir="rtl">هايستو</strong></li><li><span lang="de">kommst du</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg><strong dir="rtl">كومستو</strong></li><li><span lang="de">wohnst du</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg><strong dir="rtl">ڤونستو</strong></li></ul>
+          </div>
+        </div>
+      </div>
+    </div></section>
+
+    <span class="anchor" id="course-umgang"></span>
+    <section class="panel p-umgang" aria-labelledby="name-umgang"><div class="panel-body">
+      <div class="wrap level">
+        <div class="level-head">
+          <h2 id="name-umgang"><span class="level-code word" lang="de"><i>Umgangssprache</i></span> <span class="level-line">العامية الألمانية</span></h2>
+          <p class="level-goal">الكلام اللي بتسمعه في الشارع والشغل، ومش بتلاقيه في الكتاب.</p>
+        </div>
+        <div class="level-offers">
+          <div class="course">
+            <h3>كورس العامية الألمانية</h3>
+            <ul class="facts"><li>6 أسابيع</li><li>من بعد A2</li><li>أونلاين بشرح بالمصري</li></ul>
+            <div class="buy" data-price="umgang.course" data-name="كورس العامية الألمانية">
+              <div class="price"><p class="now"><bdi></bdi> جنيه</p><p class="later" hidden>بعد العرض <bdi></bdi> جنيه</p></div>
+              <a class="button" data-book href="#contact" aria-label="احجز كورس العامية الألمانية على واتساب">احجز على واتساب <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 18 6 6M6 15V6h9"/></svg></a>
+            </div>
+          </div>
+          <div class="talk">
+            <h3>الكتاب بيقول، والناس بتقول</h3>
+            <ul class="pairs" dir="ltr"><li><span lang="de">ich habe</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg><strong dir="ltr">ich hab</strong></li><li><span lang="de">ist</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg><strong dir="ltr">is’</strong></li><li><span lang="de">eine</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg><strong dir="ltr">’ne</strong></li></ul>
           </div>
         </div>
       </div>
