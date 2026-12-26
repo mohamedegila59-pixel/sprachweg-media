@@ -2,9 +2,46 @@
 <html lang="ar-EG" dir="rtl">
 <head>
   <meta charset="utf-8">
+  <script>
+    /* ============================================================
+       إعدادات الصفحة: كل اللي بيتغيّر موجود هنا بس.
+       غيّر الرقم أو الكلمة اللي بين العلامات، وسيب الباقي زي ما هو.
+       ============================================================ */
+    const SETTINGS = {
+
+      // رقم الواتساب: بكود الدولة، من غير + ومن غير مسافات
+      whatsapp: '491634779728',
+
+      // رابط مجتمع المحادثة المجاني
+      community: 'https://chat.whatsapp.com/FLlYdg2robEDqKfn3g9ABN',
+
+      offer: {
+        // true = العرض شغال، false = العرض مقفول والأسعار العادية تظهر لوحدها
+        active: true,
+
+        // العرض بيقفل لوحده في الوقت ده (بتوقيت مصر).
+        // لو عاوز تقفله بإيدك بس، خليها فاضية كده: ''
+        endsAt: '2027-01-01T00:00:00+02:00',
+
+        // الكلام اللي بيظهر جنب الخصم
+        text: 'عرض آخر السنة لفترة محدودة'
+      },
+
+      // الأسعار بالجنيه المصري، من غير فاصلة
+      // offer = سعر العرض، regular = السعر العادي بعد العرض
+      prices: {
+        a1:       { offer: 3000, regular: 3500 },
+        a2:       { offer: 3500, regular: 4000 },
+        b1:       { offer: 4000, regular: 4500 },
+        b2:       { offer: 4500, regular: 5000 },
+        speaking: { offer: 2000, regular: 2500 }   // كورس المحادثة
+      }
+    };
+    /* ================== آخر الإعدادات ================== */
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f0e8">
-  <meta name="description" content="كورسات SPRACHWEG لتعلّم الألماني أونلاين من A1 لحد B2، وكورس للمحادثة. شوف الأسعار والمدة واحجز على واتساب.">
+  <meta name="description" content="كورسات SPRACHWEG لتعلّم الألماني أونلاين من A1 لحد B2، وكورس للمحادثة، ومجتمع واتساب مجاني للكلام. شوف الأسعار والمدة واحجز على واتساب.">
   <title>Sprachweg | كورسات الألماني</title>
   <style>
     @font-face { font-family: Tajawal; font-style: normal; font-weight: 400; font-display: swap;
@@ -31,6 +68,8 @@
       --rule: #cec6b8;
       --branch-rule: #8d744c;
       --ease: cubic-bezier(.22, .76, .23, 1);
+      --glide: cubic-bezier(.45, 0, .4, 1);
+      --write: cubic-bezier(.42, 0, .22, 1);
       font: 400 112.5% / 1.5 Tajawal, Arial, sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -63,37 +102,40 @@
     .brand-stage { position: relative; margin-inline: 5vw; }
     .brand-title {
       position: relative; width: max-content; max-width: 100%;
-      padding-inline-end: .12em; font-size: clamp(2.35rem, 11vw, 10.1rem); line-height: 1.14; letter-spacing: -.077em;
+      padding-inline-end: calc(.05em + 9px); font-size: clamp(2.35rem, 15.2vw, 10.1rem); line-height: 1.14; letter-spacing: -.077em;
     }
-    .brand-title > span:first-child { display: block; animation: brand-write 1.64s both; }
+    /* الاسم والنقطة ماشيين على نفس التوقيت ونفس المنحنى، فالحرف بيظهر من تحت النقطة بالظبط */
+    .brand-title > span:first-child {
+      display: block; margin: -.12em -.09em -.12em -.04em; padding: .12em .09em .12em .04em;
+      -webkit-mask: linear-gradient(90deg, #000 48.3%, transparent 51.7%) 0 0 / 207% 100% no-repeat;
+      mask: linear-gradient(90deg, #000 48.3%, transparent 51.7%) 0 0 / 207% 100% no-repeat;
+      animation: brand-write 1.2s .85s var(--write) both;
+    }
+    .pen-track { position: absolute; z-index: 1; inset: 0; pointer-events: none; animation: pen-place .55s .3s var(--glide) both, pen-write 1.2s .85s var(--write) forwards; transform: translateX(100%); }
     .brand-pen {
-      position: absolute; z-index: 1; inset: 50% auto auto 100%;
-      width: clamp(10px, 1.22vw, 19px); aspect-ratio: 1; border-radius: 50%;
-      background: var(--red); transform: translate(-50%, -50%); animation: dot-write 1.64s both;
+      position: absolute; inset: 50% auto auto 0;
+      width: clamp(10px, 1.22vw, 19px); aspect-ratio: 1; margin: calc(clamp(10px, 1.22vw, 19px) / -2);
+      border-radius: 50%; background: var(--red);
+      animation: pen-appear .3s var(--ease) both, pen-arc .55s .3s ease-in-out;
     }
     .hero-line {
-      position: absolute; inset: calc(100% + clamp(6px, 1.2vw, 18px)) -6vw auto;
-      text-align: center; font-size: clamp(1.05rem, 3.2vw, 2.22rem); font-weight: 700; line-height: 1.27;
-      animation: hero-caption .54s 1.28s var(--ease) both;
+      position: absolute; inset: calc(100% + clamp(12px, 1.4vw, 20px)) -6vw auto;
+      text-align: center; font-size: clamp(1.08rem, 3.2vw, 2.22rem); font-weight: 700; line-height: 1.27;
+      animation: hero-caption .65s 2s var(--ease) both;
     }
     .hero-scroll {
-      position: absolute; inset-block-end: max(25px, env(safe-area-inset-bottom)); inset-inline: 0;
-      display: flex; align-items: center; gap: 13px; width: max-content; min-height: 51px; padding: 6px 6px 6px 14px; margin-inline: auto;
-      border: 1px solid var(--rule); border-radius: 40px; font-size: .85rem; font-weight: 700;
-      animation: hero-caption .48s 1.48s var(--ease) both;
+      position: absolute; inset-block-end: max(22px, env(safe-area-inset-bottom)); inset-inline: 0;
+      display: grid; justify-items: center; gap: 5px; width: max-content; min-height: 48px; padding: 8px 14px; margin-inline: auto;
+      font-size: .88rem; font-weight: 700; line-height: 1.3;
+      animation: hero-caption .6s 2.25s var(--ease) both;
     }
-    .hero-scroll .arrow { display: grid; place-items: center; width: 36px; aspect-ratio: 1; border-radius: 50%; background: var(--ink); color: var(--light); }
-    .hero-scroll:hover .arrow { background: var(--action); }
-    @keyframes brand-write {
-      0%, 35% { clip-path: inset(0 100% 0 0); }
-      88%, 100% { clip-path: inset(0); }
-    }
-    @keyframes dot-write {
-      0%, 18% { left: 50%; transform: translate(-50%, -50%); }
-      35% { left: 0; transform: translate(-50%, -50%) scale(1.3, .88); }
-      88% { left: 100%; transform: translate(-50%, -50%) scale(1.3, .88); }
-      100% { left: 100%; transform: translate(-50%, -50%); }
-    }
+    .hero-scroll .arrow { color: var(--action); transition: translate .2s var(--ease); }
+    .hero-scroll:hover .arrow { translate: 0 4px; }
+    @keyframes brand-write { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+    @keyframes pen-place { from { transform: translateX(50%); } to { transform: none; } }
+    @keyframes pen-write { from { transform: none; } to { transform: translateX(100%); } }
+    @keyframes pen-appear { from { opacity: 0; scale: 0; } to { opacity: 1; scale: 1; } }
+    @keyframes pen-arc { 50% { translate: 0 -.16em; } }
     @keyframes hero-caption { from { opacity: 0; transform: translateY(11px); } to { opacity: 1; transform: none; } }
 
     .courses { background: #eae3d5; }
@@ -247,11 +289,43 @@
     .book { width: min(100%, 236px); margin-block-start: 14px; justify-content: space-between; background: var(--action); color: white; }
     .book:hover { background: #921821; }
 
+    .community { background: var(--gold); color: var(--ink); }
+    .community-inner {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr); align-items: start;
+      gap: clamp(40px, 6vw, 94px); padding-block: clamp(56px, 8.4vw, 118px);
+    }
+    .community-kicker { font-size: .92rem; font-weight: 700; }
+    .community h2 { margin-block-start: 8px; font-size: clamp(2.43rem, 5.65vw, 4.7rem); font-weight: 900; line-height: 1.38; text-wrap: balance; }
+    .community-about { max-width: 34em; margin-block-start: 16px; font-size: clamp(1.02rem, 1.65vw, 1.17rem); }
+    .community-join { width: min(100%, 236px); margin-block-start: 22px; justify-content: space-between; }
+    .community-note { margin-block-start: 9px; font-size: .86rem; }
+    .community-differs { max-width: 34em; margin-block-start: 26px; padding-block-start: 16px; border-block-start: 1px solid #8a6a2f; font-size: .94rem; }
+    .community-differs a { display: inline-block; padding-block: 8px; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }
+    .community h3 { font-size: 1rem; font-weight: 700; }
+    .group-list, .plain-list { margin: 0; padding: 0; list-style: none; }
+    .group-list { margin-block-start: 8px; border-block-start: 3px solid var(--ink); }
+    .group-list li {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px;
+      padding-block: 11px; border-block-end: 1px solid #8a6a2f; font-weight: 700;
+    }
+    .group-list strong { font-size: clamp(1.7rem, 3.5vw, 2.5rem); font-weight: 900; line-height: 1.2; }
+    .group-list strong.latin { font-weight: 700; letter-spacing: -.06em; }
+    .community-columns { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: 28px clamp(20px, 3vw, 40px); margin-block-start: 32px; }
+    .plain-list { margin-block-start: 8px; }
+    .plain-list li { position: relative; padding-block: 5px; padding-inline-start: 20px; line-height: 1.4; }
+    .plain-list li::before { content: ''; position: absolute; inset-block-start: .82em; inset-inline-start: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--action); }
+    .group-list[data-groups="pending"] li { opacity: 0; }
+    .group-list[data-groups="running"] li { animation: group-in .5s var(--ease) both; }
+    .group-list[data-groups="running"] li:nth-child(2) { animation-delay: .08s; }
+    .group-list[data-groups="running"] li:nth-child(3) { animation-delay: .16s; }
+    .group-list[data-groups="running"] li:nth-child(4) { animation-delay: .24s; }
+    @keyframes group-in { from { opacity: 0; transform: translateX(26px); } to { opacity: 1; transform: none; } }
+
     .method {
       position: relative; isolation: isolate; overflow: clip; padding-block: clamp(65px, 9.1vw, 130px);
       background: var(--ink); color: var(--paper); text-align: center;
     }
-    .method.is-scroll-scene { background: #f2e9db; }
+    .method.is-scroll-scene { background: var(--gold); }
     .scene-curtain { position: absolute; inset: 0; z-index: -1; display: none; pointer-events: none; }
     .is-scroll-scene .scene-curtain { display: block; }
     .scene-red { background: var(--red); clip-path: circle(var(--red-radius, 0px) at 50% 20%); }
@@ -298,7 +372,7 @@
     .footer { background: var(--paper); color: var(--ink); }
     .footer-line { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 69px; border-block-start: 1px solid var(--rule); }
     .footer-mark { display: flex; align-items: center; gap: 8px; letter-spacing: -.035em; }
-    .footer a { font-size: .82rem; }
+    .footer a { padding-block: 12px; font-size: .82rem; }
     .footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
     @media (max-width: 620px) {
@@ -310,8 +384,10 @@
       .chapter-summary { margin-block-start: 10px; }
       .week-marks { gap: 2px; }
       .contact-inner { flex-direction: column; align-items: flex-start; }
+      .community-inner { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 490px) {
+      .community-columns { grid-template-columns: minmax(0, 1fr); }
       .method-title { font-size: clamp(1.95rem, 7.8vw, 2.4rem); }
       .branch-map { padding-block-start: 28px; }
       .branch-stem { height: 23px; }
@@ -329,7 +405,7 @@
       .is-scroll-scene .method-copy, .branch-map[data-branch="pending"] :is(.branch-stem, .phrase-list, .branch-node) { opacity: 1; transform: none; }
       .course-row[data-arriving]::after, .course-row.has-offer[data-pricing] :is(.price-drop, .base-price-text) { display: none; }
       .course-row.has-offer[data-pricing] :is(.current-price, .current-price-text, .later-price, .price-savings) { opacity: 1; }
-      .offer-bar[data-badge="pending"] .offer-label { opacity: 1; }
+      .offer-bar[data-badge="pending"] .offer-label, .group-list[data-groups="pending"] li { opacity: 1; }
     }
   </style>
 </head>
@@ -338,10 +414,10 @@
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <div class="brand-stage">
-        <h1 class="brand-title latin" id="hero-title" dir="ltr"><span>Sprachweg</span><span class="brand-pen" aria-hidden="true"></span></h1>
-        <p class="hero-line">اتعلّم معانا واتكلّم ألماني بثقة.</p>
+        <h1 class="brand-title latin" id="hero-title" dir="ltr"><span>Sprachweg</span><span class="pen-track" aria-hidden="true"><span class="brand-pen"></span></span></h1>
+        <p class="hero-line">ابدأ النهارده، واتكلّم ألماني بثقة.</p>
       </div>
-      <a class="hero-scroll" href="#courses" data-scroll><span class="arrow" aria-hidden="true">↓</span> شوف الكورسات</a>
+      <a class="hero-scroll" href="#courses" data-scroll>شوف الكورسات <span class="arrow" aria-hidden="true">↓</span></a>
     </section>
 
     <section class="courses" id="courses" aria-labelledby="courses-title" tabindex="-1">
@@ -351,8 +427,8 @@
           <p>أونلاين بشرح بالمصري · الأسعار بالجنيه المصري</p>
         </div>
         <div class="offer-bar" id="offer-bar" hidden>
-          <p class="offer-label">خصم <bdi class="latin">500</bdi> جنيه</p>
-          <p class="offer-period">عرض آخر السنة لفترة محدودة</p>
+          <p class="offer-label">خصم <bdi class="latin" data-offer-amount></bdi> جنيه</p>
+          <p class="offer-period" data-offer-text></p>
         </div>
         <nav class="course-jump" aria-label="روح مباشرة للكورس">
           <a class="latin" href="#course-a1" data-scroll>A1</a>
@@ -363,7 +439,7 @@
         </nav>
       </div>
       <div class="course-list">
-        <article class="course-row" id="course-a1" data-course="A1" data-price="3500" data-offer="3000" data-effect="zoom-in" aria-labelledby="name-a1" tabindex="-1">
+        <article class="course-row" id="course-a1" data-course="A1" data-effect="zoom-in" aria-labelledby="name-a1" tabindex="-1">
           <div class="wrap chapter-inner">
             <div class="chapter-identity">
               <h3 id="name-a1"><bdi class="latin">A1</bdi></h3>
@@ -377,16 +453,16 @@
             <div class="ticket-main">
               <p class="price-label">سعر الكورس</p>
               <div class="price-pair">
-                <p class="current-price"><bdi class="latin" data-current-price>3,500</bdi><small>جنيه</small></p>
-                <p class="later-price" data-later-price hidden>بعد العرض <bdi class="latin">3,500</bdi> جنيه</p>
+                <p class="current-price"><bdi class="latin" data-current-price></bdi><small>جنيه</small></p>
+                <p class="later-price" data-later-price hidden>بعد العرض <bdi class="latin"></bdi> جنيه</p>
               </div>
-              <p class="price-savings" hidden>بتوفّر <bdi class="latin">500</bdi> جنيه</p>
-              <a class="button book" href="https://wa.me/491634779728" data-book aria-label="احجز كورس A1 على واتساب">احجز على واتساب <span class="arrow" aria-hidden="true">↗</span></a>
+              <p class="price-savings" hidden>بتوفّر <bdi class="latin"></bdi> جنيه</p>
+              <a class="button book" href="#contact" data-book aria-label="احجز كورس A1 على واتساب">احجز على واتساب <span class="arrow" aria-hidden="true">↗</span></a>
             </div>
           </div>
           <a class="chapter-next" href="#course-a2" data-scroll>التالي <bdi>A2</bdi> <span class="arrow" aria-hidden="true">↓</span></a>
         </article>
-        <article class="course-row" id="course-a2" data-course="A2" data-price="4000" data-offer="3500" data-effect="zoom-out" aria-labelledby="name-a2" tabindex="-1">
+        <article class="course-row" id="course-a2" data-course="A2" data-effect="zoom-out" aria-labelledby="name-a2" tabindex="-1">
           <div class="wrap chapter-inner">
             <div class="chapter-identity">
               <h3 id="name-a2"><bdi class="latin">A2</bdi></h3>
@@ -400,16 +476,16 @@
             <div class="ticket-main">
               <p class="price-label">سعر الكورس</p>
               <div class="price-pair">
-                <p class="current-price"><bdi class="latin" data-current-price>4,000</bdi><small>جنيه</small></p>
-                <p class="later-price" data-later-price hidden>بعد العرض <bdi class="latin">4,000</bdi> جنيه</p>
+                <p class="current-price"><bdi class="latin" data-current-price></bdi><small>جنيه</small></p>
+                <p class="later-price" data-later-price hidden>بعد العرض <bdi class="latin"></bdi> جنيه</p>
               </div>
-              <p class="price-savings" hidden>بتوفّر <bdi class="latin">500</bdi> جنيه</p>
-              <a class="button book" href="https://wa.me/491634779728" data-book aria-label="احجز كورس A2 على واتساب">احجز على واتساب <span class="arrow" aria-hidden="true">↗</span></a>
+              <p class="price-savings" hidden>بتوفّر <bdi class="latin"></bdi> جنيه</p>
+              <a class="button book" href="#contact" data-book aria-label="احجز كورس A2 على واتساب">احجز على واتساب <span class="arrow" aria-hidden="true">↗</span></a>
             </div>
           </div>
           <a class="chapter-next" href="#course-b1" data-scroll>التالي <bdi>B1</bdi> <span class="arrow" aria-hidden="true">↓</span></a>
         </article>
-        <article class="course-row" id="course-b1" data-course="B1" data-price="4500" data-offer="4000" data-effect="drop" aria-labelledby="name-b1" tabindex="-1">
+        <article class="course-row" id="course-b1" data-course="B1" data-effect="drop" aria-labelledby="name-b1" tabindex="-1">
           <div class="wrap chapter-inner">
             <div class="chapter-identity">
               <h3 id="name-b1"><bdi class="latin">B1</bdi></h3>
@@ -423,16 +499,16 @@
             <div class="ticket-main">
               <p class="price-label">سعر الكورس</p>
               <div class="price-pair">
-                <p class="current-price"><bdi class="latin" data-current-price>4,500</bdi><small>جنيه</small></p>
-                <p class="later-price" data-later-price hidden>بعد العرض <bdi class="latin">4,500</bdi> جنيه</p>
+                <p class="current-price"><bdi class="latin" data-current-price></bdi><small>جنيه</small></p>
+                <p class="later-price" data-later-price hidden>بعد العرض <bdi class="latin"></bdi> جنيه</p>
               </div>
-              <p class="price-savings" hidden>بتوفّر <bdi class="latin">500</bdi> جنيه</p>
-              <a class="button book" href="https://wa.me/491634779728" data-book aria-label="احجز كورس B1 على واتساب">احجز على واتساب <span class="arrow" aria-hidden="true">↗</span></a>
+              <p class="price-savings" hidden>بتوفّر <bdi class="latin"></bdi> جنيه</p>
+              <a class="button book" href="#contact" data-book aria-label="احجز كورس B1 على واتساب">احجز على واتساب <span class="arrow" aria-hidden="true">↗</span></a>
             </div>
           </div>
           <a class="chapter-next" href="#course-b2" data-scroll>التالي <bdi>B2</bdi> <span class="arrow" aria-hidden="true">↓</span></a>
         </article>
-        <article class="course-row" id="course-b2" data-course="B2" data-price="5000" data-offer="4500" data-effect="wipe" aria-labelledby="name-b2" tabindex="-1">
+        <article class="course-row" id="course-b2" data-course="B2" data-effect="wipe" aria-labelledby="name-b2" tabindex="-1">
           <div class="wrap chapter-inner">
             <div class="chapter-identity">
               <h3 id="name-b2"><bdi class="latin">B2</bdi></h3>
@@ -446,16 +522,16 @@
             <div class="ticket-main">
               <p class="price-label">سعر الكورس</p>
               <div class="price-pair">
-                <p class="current-price"><bdi class="latin" data-current-price>5,000</bdi><small>جنيه</small></p>
-                <p class="later-price" data-later-price hidden>بعد العرض <bdi class="latin">5,000</bdi> جنيه</p>
+                <p class="current-price"><bdi class="latin" data-current-price></bdi><small>جنيه</small></p>
+                <p class="later-price" data-later-price hidden>بعد العرض <bdi class="latin"></bdi> جنيه</p>
               </div>
-              <p class="price-savings" hidden>بتوفّر <bdi class="latin">500</bdi> جنيه</p>
-              <a class="button book" href="https://wa.me/491634779728" data-book aria-label="احجز كورس B2 على واتساب">احجز على واتساب <span class="arrow" aria-hidden="true">↗</span></a>
+              <p class="price-savings" hidden>بتوفّر <bdi class="latin"></bdi> جنيه</p>
+              <a class="button book" href="#contact" data-book aria-label="احجز كورس B2 على واتساب">احجز على واتساب <span class="arrow" aria-hidden="true">↗</span></a>
             </div>
           </div>
           <a class="chapter-next" href="#course-speaking" data-scroll>التالي <bdi>المحادثة</bdi> <span class="arrow" aria-hidden="true">↓</span></a>
         </article>
-        <article class="course-row" id="course-speaking" data-course="المحادثة" data-price="2500" data-offer="2000" data-effect="iris" aria-labelledby="name-speaking" tabindex="-1">
+        <article class="course-row" id="course-speaking" data-course="المحادثة" data-effect="iris" aria-labelledby="name-speaking" tabindex="-1">
           <div class="wrap chapter-inner">
             <div class="chapter-identity">
               <h3 id="name-speaking">المحادثة</h3>
@@ -469,15 +545,55 @@
             <div class="ticket-main">
               <p class="price-label">سعر الكورس</p>
               <div class="price-pair">
-                <p class="current-price"><bdi class="latin" data-current-price>2,500</bdi><small>جنيه</small></p>
-                <p class="later-price" data-later-price hidden>بعد العرض <bdi class="latin">2,500</bdi> جنيه</p>
+                <p class="current-price"><bdi class="latin" data-current-price></bdi><small>جنيه</small></p>
+                <p class="later-price" data-later-price hidden>بعد العرض <bdi class="latin"></bdi> جنيه</p>
               </div>
-              <p class="price-savings" hidden>بتوفّر <bdi class="latin">500</bdi> جنيه</p>
-              <a class="button book" href="https://wa.me/491634779728" data-book aria-label="احجز كورس المحادثة على واتساب">احجز على واتساب <span class="arrow" aria-hidden="true">↗</span></a>
+              <p class="price-savings" hidden>بتوفّر <bdi class="latin"></bdi> جنيه</p>
+              <a class="button book" href="#contact" data-book aria-label="احجز كورس المحادثة على واتساب">احجز على واتساب <span class="arrow" aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <a class="chapter-next" href="#method" data-scroll>هتتعلّم معانا إزاي؟ <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="chapter-next" href="#community" data-scroll>مجتمع المحادثة المجاني <span class="arrow" aria-hidden="true">↓</span></a>
         </article>
+      </div>
+    </section>
+
+    <section class="community" id="community" aria-labelledby="community-title" tabindex="-1">
+      <div class="wrap community-inner">
+        <div class="community-lead">
+          <p class="community-kicker">مجتمع المحادثة</p>
+          <h2 id="community-title">اتكلم ألماني كل يوم، مجانًا</h2>
+          <p class="community-about">مجتمع واتساب للناس اللي بتتعلم ألماني عشان يتكلموا مع بعض. مجاني تمامًا، ومش لازم تكون مشترك في كورس.</p>
+          <a class="button button-ink community-join" data-community href="#contact">انضم مجانًا <span class="arrow" aria-hidden="true">↗</span></a>
+          <p class="community-note">رقمك ممكن يظهر لباقي الأعضاء.</p>
+          <p class="community-differs"><strong>ده غير كورس المحادثة المدفوع.</strong> هنا بتتكلم مع ناس بتتعلم زيك، والكورس تدريب على الكلام لمدة <bdi class="latin">4</bdi> أسابيع. <a href="#course-speaking" data-scroll>شوف كورس المحادثة</a></p>
+        </div>
+        <div class="community-detail">
+          <h3>الجروبات</h3>
+          <ul class="group-list">
+            <li><strong>الإعلانات</strong></li>
+            <li><strong class="latin" dir="ltr">A1–A2</strong> <span>للمبتدئين</span></li>
+            <li><strong class="latin" dir="ltr">B1–B2</strong> <span>للمتوسطين</span></li>
+            <li><strong class="latin" lang="de" dir="ltr">Sprechen</strong> <span>للمكالمات والرسايل الصوتية</span></li>
+          </ul>
+          <div class="community-columns">
+            <div>
+              <h3>جواه إيه؟</h3>
+              <ul class="plain-list">
+                <li>سؤال بالألماني كل يوم</li>
+                <li>مكالمة جماعية كل أسبوع</li>
+              </ul>
+            </div>
+            <div>
+              <h3>القواعد</h3>
+              <ul class="plain-list">
+                <li>اتكلم ألماني على قد ما تقدر، والغلط عادي</li>
+                <li>الاحترام واجب</li>
+                <li>ممنوع الإعلانات والروابط</li>
+                <li>ممنوع تكلم حد خاص من غير إذنه</li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -502,8 +618,8 @@
       <div class="wrap contact-inner">
         <h2 id="contact-title">مش عارف تبدأ منين؟</h2>
         <div class="contact-actions">
-          <a class="button button-ink" data-general-book href="https://wa.me/491634779728">اسألنا على واتساب <span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="button button-outline" href="https://www.tiktok.com/@sprachweg.1?_r=1&amp;_t=ZS-9C8vgMMV79Y" target="_blank" rel="noopener">شوفنا على تيك توك <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="button button-ink" data-general-book href="#contact">اسألنا على واتساب <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href="https://www.tiktok.com/@sprachweg.1" target="_blank" rel="noopener">شوفنا على تيك توك <span class="arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -587,24 +703,29 @@
       observer.observe(element);
     }
 
-    const offerExpires = Date.parse('2027-01-01T00:00:00+02:00');
+    // من غير تاريخ، العرض يفضل شغال لحد ما active تبقى false
+    const offerExpires = SETTINGS.offer.endsAt ? Date.parse(SETTINGS.offer.endsAt) : Infinity;
     const offerBar = document.getElementById('offer-bar');
     const courseList = document.querySelector('.course-list');
     const rows = [...courseList.querySelectorAll('.course-row')];
     const formatPrice = new Intl.NumberFormat('en-US');
 
+    const pricesOf = row => SETTINGS.prices[row.id.replace('course-', '')];
+
     function setBookingMessage(link, message) {
-      const url = new URL(link.href);
+      const url = new URL(`https://wa.me/${SETTINGS.whatsapp}`);
       url.searchParams.set('text', message);
       link.href = url.href;
     }
 
     function renderPrices() {
-      const active = Date.now() < offerExpires;
-      offerBar.hidden = !active;
+      const active = SETTINGS.offer.active && Date.now() < offerExpires;
+      const largestSaving = Math.max(...rows.map(row => pricesOf(row).regular - pricesOf(row).offer));
+      offerBar.hidden = !active || largestSaving <= 0;
+      offerBar.querySelector('[data-offer-amount]').textContent = formatPrice.format(largestSaving);
+      offerBar.querySelector('[data-offer-text]').textContent = SETTINGS.offer.text;
       for (const row of rows) {
-        const standard = Number(row.dataset.price);
-        const promotional = Number(row.dataset.offer);
+        const { regular: standard, offer: promotional } = pricesOf(row);
         const discounted = active && promotional > 0 && promotional < standard;
         const shownPrice = formatPrice.format(discounted ? promotional : standard);
         const futurePrice = row.querySelector('[data-later-price]');
@@ -616,7 +737,7 @@
         futurePrice.querySelector('bdi').textContent = formatPrice.format(standard);
         savings.hidden = !discounted;
         savings.querySelector('bdi').textContent = formatPrice.format(standard - promotional);
-        const priceNote = discounted ? 'بسعر العرض' : 'بالسعر';
+        const priceNote = discounted ? 'بسعر العرض' : 'بسعر';
         setBookingMessage(row.querySelector('[data-book]'), `أهلًا Sprachweg، حابب أحجز كورس ${row.dataset.course} ${priceNote} ${shownPrice} جنيه. ممكن أعرف ميعاد الدفعة وطريقة الاشتراك؟`);
       }
       requestScrollScene();
@@ -645,8 +766,7 @@
 
     function playPrice(row) {
       if (reducedMotion.matches || !row.classList.contains('has-offer')) return;
-      const standard = Number(row.dataset.price);
-      const offer = Number(row.dataset.offer);
+      const { regular: standard, offer } = pricesOf(row);
       const display = row.querySelector('.price-drop bdi');
       const started = performance.now();
       const strikeAt = 595;
@@ -736,11 +856,13 @@
 
     renderPrices();
     if (!offerBar.hidden) revealOnScroll(offerBar, 'badge', 1290, '0px 0px -15% 0px');
+    revealOnScroll(document.querySelector('.group-list'), 'groups', 760, '0px 0px -13% 0px');
     revealOnScroll(branchMap, 'branch', 885, '0px 0px -13% 0px');
     const timeUntilEnd = offerExpires - Date.now();
     if (timeUntilEnd > 0 && timeUntilEnd <= 2147483647) setTimeout(renderPrices, timeUntilEnd + 25);
     addEventListener('pageshow', renderPrices);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) renderPrices(); });
+    document.querySelector('[data-community]').href = SETTINGS.community;
     setBookingMessage(document.querySelector('[data-general-book]'), 'أهلًا Sprachweg، عايز أتعلم ألماني ومحتاج مساعدة أختار الكورس المناسب.');
   </script>
   <!-- Tajawal and Inter font licenses
