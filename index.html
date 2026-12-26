@@ -259,7 +259,34 @@ details[open] summary::after { rotate: 225deg; translate: 0 2px; }
 .nav a { display: grid; place-items: center; min-width: 46px; min-height: 48px; padding: 0 8px 6px; font-size: .92rem; font-weight: 700; }
 .nav-dot { position: absolute; left: 0; bottom: 8px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #ff3d45; transform: translateX(var(--x, 0)); transition: transform .55s var(--ease); }
 
+/* ---------- زرار واتساب العايم ---------- */
+.float { position: fixed; z-index: 25; left: 16px; bottom: max(16px, env(safe-area-inset-bottom)); display: grid; justify-items: start; gap: 12px; direction: ltr; visibility: hidden; opacity: 0; scale: .4; transform-origin: 30px calc(100% - 30px); transition: scale .45s var(--ease), opacity .25s, visibility 0s .45s; }
+.float.on { visibility: visible; opacity: 1; scale: 1; transition: scale .45s var(--ease), opacity .25s; }
+.float-button { display: grid; place-items: center; width: 60px; height: 60px; padding: 0; border: 0; border-radius: 50%; background: #25d366; color: #fff; box-shadow: 0 6px 20px #0000004d; cursor: pointer; }
+.float-button:focus-visible { outline-color: var(--ink); box-shadow: 0 0 0 4px #fff; }
+.float-button svg { grid-area: 1 / 1; transition: rotate .3s var(--ease), scale .3s var(--ease); }
+.wa { width: 34px; height: 34px; fill: currentColor; }
+.float .close { width: 26px; height: 26px; scale: 0; rotate: -90deg; }
+.float.open .close { scale: 1; rotate: 0deg; }
+.float.open .wa { scale: 0; rotate: 90deg; }
+.float.on:not(.open) .float-button { animation: hop 3.2s 1s infinite; }
+.float.on:not(.open) .float-button:is(:hover, :focus-visible) { animation: none; }
+.float-menu { width: min(300px, 100vw - 32px); padding: 8px; border-radius: 24px; background: #fff; color: var(--ink); box-shadow: 0 10px 34px #00000059; direction: rtl; transform-origin: 30px 100%; animation: bubble .35s var(--ease); }
+.float-menu a { display: grid; padding: 12px 14px; border-radius: 17px; line-height: 1.5; }
+.float-menu a + a { margin-block-start: 4px; background: var(--paper); }
+.float-menu a:is(:hover, :focus-visible) { background: var(--ink); color: #fff; outline: none; }
+.float-menu strong { font-family: Alexandria, sans-serif; font-weight: 700; }
+.float-menu span { font-size: .92rem; }
+@keyframes hop {
+  0%, 44%, 100% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  10% { transform: translateY(-20px); animation-timing-function: cubic-bezier(.6, 0, .8, .3); }
+  21% { transform: scale(1.08, .92); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  30% { transform: translateY(-9px); animation-timing-function: cubic-bezier(.6, 0, .8, .3); }
+  39% { transform: scale(1.03, .97); }
+}
+
 @media (min-width: 860px) {
+  .float { left: 28px; bottom: 28px; }
   .level-code { font-size: clamp(9rem, 26svh, 14rem); }
   .level-offers { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: start; }
   .course { padding-block-start: 25px; }
@@ -562,6 +589,14 @@ details[open] summary::after { rotate: 225deg; translate: 0 2px; }
   </main>
   <footer class="footer"><div class="wrap"><span class="latin" dir="ltr">Sprachweg</span><a href="#top">ارجع فوق</a></div></footer>
 
+  <div class="float">
+    <div class="float-menu" id="float-menu" hidden>
+      <a data-ask href="#contact"><strong>كلّمنا على واتساب</strong><span>اسأل عن أي كورس</span></a>
+      <a data-community href="#contact"><strong>ادخل جروب المحادثة المجاني</strong><span>رقمك ممكن يظهر لباقي الأعضاء</span></a>
+    </div>
+    <button class="float-button" type="button" aria-label="تواصل على واتساب" aria-expanded="false" aria-controls="float-menu"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div>
+
   <script>
 'use strict';
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -597,9 +632,9 @@ const untilEnd = offerEnds - Date.now();
 if (untilEnd > 0 && untilEnd <= 2147483647) setTimeout(renderPrices, untilEnd + 25);
 addEventListener('pageshow', renderPrices);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) renderPrices(); });
-$('[data-community]').href = SETTINGS.community;
+for (const link of $$('[data-community]')) link.href = SETTINGS.community;
 $('[data-private]').href = whatsapp('أهلًا Sprachweg، حابب آخد كورس برايفت. ممكن أعرف التفاصيل؟');
-$('[data-ask]').href = whatsapp('أهلًا Sprachweg، عايز أتعلم ألماني ومحتاج مساعدة أختار الكورس المناسب.');
+for (const link of $$('[data-ask]')) link.href = whatsapp('أهلًا Sprachweg، عايز أتعلم ألماني ومحتاج مساعدة أختار الكورس المناسب.');
 
 /* ---------- الحركة ---------- */
 const root = document.documentElement;
@@ -612,6 +647,8 @@ const nav = $('.nav');
 const navLinks = $$('.nav a');
 const marks = navLinks.map(link => $(link.hash));
 const rises = $$('.rise', chooser);
+const float = $('.float');
+const floatButton = $('.float-button');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 let motion = false, view = 0, frame = 0, current = -1;
 
@@ -658,6 +695,10 @@ function draw() {
     panels.forEach((panel, index) => { if (panels[index + 1]) cover(panel.firstElementChild, panels[index + 1], panel.offsetHeight); });
     for (const phrase of phrases) phrase.style.setProperty('--lit', (.16 + .84 * clamp((view * .94 - phrase.getBoundingClientRect().top) / (view * .34))).toFixed(3));
   }
+  // زرار واتساب بيظهر بعد شاشة الدخول
+  const past = scrollY > view * .6;
+  if (!past && float.classList.contains('open')) toggleFloat(false);
+  float.classList.toggle('on', past);
   // شريط التنقل
   const tops = marks.map(mark => mark.getBoundingClientRect().top);
   const end = $('.method').getBoundingClientRect().top;
@@ -720,6 +761,18 @@ if (motion && 'IntersectionObserver' in window) {
   }, { rootMargin: '0px 0px -32% 0px' });
   for (const item of $$('.level, .join')) { item.dataset.in = 'wait'; watcher.observe(item); }
 }
+
+// زرار واتساب العايم: بيفتح اختيارين، كلّمنا أو جروب المحادثة المجاني
+function toggleFloat(open) {
+  float.classList.toggle('open', open);
+  $('.float-menu').hidden = !open;
+  floatButton.setAttribute('aria-expanded', open);
+}
+floatButton.addEventListener('click', () => toggleFloat(!float.classList.contains('open')));
+document.addEventListener('click', event => { if (!event.target.closest('.float')) toggleFloat(false); });
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && float.classList.contains('open')) { toggleFloat(false); floatButton.focus(); }
+});
   </script>
   <!-- Font licenses
 Copyright 2022 The Alexandria Project Authors (https://github.com/Gue3bara/Alexandria)
