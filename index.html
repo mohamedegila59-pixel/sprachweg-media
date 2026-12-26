@@ -30,11 +30,12 @@
       // الأسعار بالجنيه المصري، من غير فاصلة
       // course = كورس المستوى، talk = كورس المحادثة بتاع نفس المستوى
       // offer = سعر العرض، regular = السعر العادي بعد العرض
+      // لو الرقمين زي بعض، السعر بيظهر لوحده من غير خصم
       prices: {
-        a1: { course: { offer: 3000, regular: 3500 }, talk: { offer: 2000, regular: 2500 } },
-        a2: { course: { offer: 3500, regular: 4000 }, talk: { offer: 2000, regular: 2500 } },
-        b1: { course: { offer: 4000, regular: 4500 }, talk: { offer: 2000, regular: 2500 } },
-        b2: { course: { offer: 4500, regular: 5000 }, talk: { offer: 2000, regular: 2500 } }
+        a1: { course: { offer: 3000, regular: 3500 }, talk: { offer: 1000, regular: 1000 } },
+        a2: { course: { offer: 3500, regular: 4000 }, talk: { offer: 1000, regular: 1000 } },
+        b1: { course: { offer: 4000, regular: 4500 }, talk: { offer: 1000, regular: 1000 } },
+        b2: { course: { offer: 4500, regular: 5000 }, talk: { offer: 1000, regular: 1000 } }
       }
     };
     /* ================== آخر الإعدادات ================== */
@@ -307,7 +308,7 @@ details[open] summary::after { rotate: 225deg; translate: 0 2px; }
         <h2 class="rise">اختار مستواك</h2>
         <p class="chooser-note rise">كله أونلاين بشرح بالمصري، ومع كل مستوى كورس محادثة. الأسعار بالجنيه المصري.</p>
         <ul class="level-list"><li class="rise"><a href="#course-a1" data-scroll><span class="big" dir="ltr">A1</span><span class="line">ابدأ من الصفر</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a></li><li class="rise"><a href="#course-a2" data-scroll><span class="big" dir="ltr">A2</span><span class="line">اتكلّم عن يومك</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a></li><li class="rise"><a href="#course-b1" data-scroll><span class="big" dir="ltr">B1</span><span class="line">اتصرّف بالألماني</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a></li><li class="rise"><a href="#course-b2" data-scroll><span class="big" dir="ltr">B2</span><span class="line">عبّر عن رأيك</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a></li></ul>
-        <p class="offer rise" hidden><strong>خصم <bdi data-saving></bdi> جنيه</strong> <span data-offer-text></span></p>
+        <p class="offer rise" hidden><strong>خصم <bdi data-saving></bdi> جنيه</strong> <span><span data-offer-text></span>، على كورسات المستويات</span></p>
       </div></div>
     </section>
     <div class="runway"><span class="anchor" id="courses"></span></div>
