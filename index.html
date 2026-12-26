@@ -135,7 +135,7 @@ h2, h3, h4, .big, .button { font-family: Alexandria, 'IBM Plex Sans Arabic', Tah
 .hero-scroll .icon { color: var(--red); }
 
 /* ---------- المستويات: كل مستوى محطة على الطريق. الاسم والسعر الأول، وبعدهم الباقي ---------- */
-.levels { --s: min(74vw, 43svh, 400px); --dot: 46px; --way: 250px; position: relative; padding-block-end: 20px; }
+.levels { --s: min(74vw, 43svh, 400px); --dot: 46px; --way: 250px; display: flow-root; position: relative; padding-block-end: 20px; }
 .hold .level { padding-block-start: clamp(22px, 4.6svh, 70px); }
 .flood { display: none; }
 .station { position: relative; z-index: 4; display: grid; justify-items: center; }
@@ -324,7 +324,9 @@ details[open] summary::after { rotate: 225deg; translate: 0 2px; }
 .motion .stage.clear .hero { visibility: hidden; }
 /* المستوى الأول بيثبت مكانه لحد ما الأحمر يملى الشاشة ويقفل عليه */
 .motion .hold { margin-block-start: -100svh; }
-.motion .hold::after { content: ''; display: block; height: 160svh; }
+.motion .hold::after { content: ''; display: block; height: 140svh; }
+/* لينك الكورسات بيقف على أول مستوى بعد ما الأحمر يقفل */
+.motion .anchor { position: absolute; top: calc(40svh + 2px); }
 .motion .hold .level { position: sticky; z-index: 4; top: 0; }
 .motion .shut .hold .level { pointer-events: none; }
 .motion .shut .hold :is(.course > :not(.station), .ways) { visibility: hidden; }
@@ -344,7 +346,7 @@ details[open] summary::after { rotate: 225deg; translate: 0 2px; }
 .motion .road ~ .open .disc > * { opacity: 1; scale: 1; transition: opacity .35s .1s, scale .9s var(--ease); }
 .motion .road ~ .open .deal { opacity: 1; scale: 1; transition: opacity .3s .42s, scale .5s .42s var(--ease); }
 /* وباقي الكلام بيطلع بهدوء لما توصله */
-.motion .late, .motion .road ~ .course:not(.open) .late { opacity: 0; translate: 0 26px; transition: opacity .16s, translate .16s; }
+.motion .late, .motion .early .hold .course .late, .motion .road ~ .course:not(.open) .late { opacity: 0; translate: 0 26px; transition: opacity .16s, translate .16s; }
 .motion .late.seen { opacity: 1; translate: 0 0; transition: opacity .6s var(--wait, 0s), translate .8s var(--wait, 0s) var(--ease); }
 /* الكارت بيطلع من غير ما يبقى شفاف، علشان الطريق مايبانش من تحته */
 .motion .ways.late { opacity: 1; translate: 0 34px; }
@@ -655,7 +657,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const wide = matchMedia('(min-width: 860px)');
 const DOT = 46;                             // النقطة بالإطار الأبيض، زي --dot في التنسيق
 const RIDE = .56;                           // مكان النقطة على الشاشة وهي ماشية على الطريق، زي .rider
-const OPEN = .85, SHUT = 1.1, DONE = 1.6;   // الأحمر بيكبر، بيقف، وبيقفل على أول مستوى (بعدد الشاشات)
+const OPEN = .85, SHUT = .95, DONE = 1.4;   // الأحمر بيكبر، وبعدها بيقفل على أول مستوى (بعدد الشاشات)
 let motion = false, view = 0, frame = 0;
 let home = 0, radius = 0, swing = 0;
 
@@ -794,6 +796,7 @@ function draw() {
     flood.classList.toggle('off', grow === 0 || close === 1);
     stage.classList.toggle('clear', grow === 1);
     levels.classList.toggle('shut', grow < 1);
+    levels.classList.toggle('early', close < .6);
     flood.style.setProperty('--cx', `${x}px`);
     flood.style.setProperty('--cy', `${y}px`);
     flood.style.setProperty('--r', `${size}px`);
@@ -829,16 +832,33 @@ function goTo(hash) {
   draw();
 }
 
+// سكرول هادي بسرعة ثابتة على كل الأجهزة، وبيقف فورًا لو الزائر لمس الشاشة
+let gliding = 0;
+for (const sign of ['wheel', 'touchstart', 'keydown']) addEventListener(sign, () => { gliding++; }, { passive: true });
+function glide(top, time) {
+  const from = scrollY, start = performance.now(), turn = ++gliding;
+  const go = now => {
+    if (turn !== gliding) return;
+    const t = clamp((now - start) / time);
+    scrollTo({ top: mix(from, top, 1 - (1 - t) ** 2), behavior: 'instant' });
+    if (t < 1) requestAnimationFrame(go);
+  };
+  requestAnimationFrame(go);
+}
+
 // من آخر الصفحة: نفس النقطة بتكبر وترجعك لأول مستوى
 async function openInto(hash) {
-  const { x, y, size } = spot(slots.length - 1);
-  const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 4;
+  const circle = ({ x, y, size }, full) => `circle(${full ? Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 4 : size / 2}px at ${x}px ${y}px)`;
+  const from = spot(slots.length - 1);
   iris.style.clipPath = 'none';
   iris.style.visibility = 'visible';
-  await iris.animate([{ clipPath: `circle(${size / 2}px at ${x}px ${y}px)` }, { clipPath: `circle(${far}px at ${x}px ${y}px)` }], { duration: 620, easing: 'cubic-bezier(.6, 0, .3, 1)' }).finished;
+  await iris.animate([{ clipPath: circle(from) }, { clipPath: circle(from, true) }], { duration: 620, easing: 'cubic-bezier(.6, 0, .3, 1)' }).finished;
   goTo(hash);
   settle(0);
-  await iris.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-out' }).finished;
+  const to = centre($('.disc', first));
+  await iris.animate([{ clipPath: circle(to, true) }, { clipPath: circle(to) }], { duration: 640, easing: 'cubic-bezier(.45, 0, .15, 1)' }).finished;
+  iris.style.clipPath = circle(to);
+  await iris.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease-out' }).finished;
   iris.style.visibility = 'hidden';
 }
 
@@ -850,7 +870,7 @@ for (const link of $$('[data-scroll]')) {
     if (busy) return;
     if (location.hash !== link.hash) history.replaceState(null, '', link.hash);
     if (!motion || !iris.animate) { goTo(link.hash); return; }
-    if (link.closest('.hero')) { $(link.hash).scrollIntoView({ behavior: 'smooth' }); return; }
+    if (link.closest('.hero')) { glide(settled(), 1800); return; }
     busy = true;
     try { await openInto(link.hash); } finally { busy = false; }
   });
@@ -873,7 +893,7 @@ if (!calm.matches && 'IntersectionObserver' in window) {
   }), { rootMargin: '0px 0px -6% 0px' });
   for (const course of $$('.course')) $$(':scope > :not(.station)', course).forEach((item, index) => {
     item.classList.add('late');
-    if (!course.contains(first)) item.style.setProperty('--wait', `${.28 + index * .08}s`);
+    item.style.setProperty('--wait', `${((course.contains(first) ? 0 : .28) + index * .08).toFixed(2)}s`);
     near.observe(item);
   });
   for (const ways of $$('.ways')) { ways.classList.add('late'); near.observe(ways); }
